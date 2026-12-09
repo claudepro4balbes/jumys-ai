@@ -5,141 +5,234 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jumys.AI — карьера көмекшісі</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: short, friendly, confident — a coach, not a manual.
-   IDEA: a job ticket / boarding pass: your CV in, a route to the job out.
-   PICTURE: the tool itself; results lead with a big score ring and a skills radar.
-   COLOUR and TYPE: white ground, near-black ink, one electric blue; red only for gaps. Onest.
-   LAYOUT: compact header with step pills; one card per step; stacks under 860px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--pn:light-dark(#f3f3f5,#191c22);--pn2:light-dark(#e9e9ee,#222630);--ink:light-dark(#14161c,#eef0f4);--mut:light-dark(#63666f,#9ea3ad);--ln:light-dark(#dcdce2,#2c313b);--ac:light-dark(#2b59ff,#7b95ff);--acs:light-dark(#e8edff,#1e2747);--bad:light-dark(#d93d42,#ff7b7f);--ok:light-dark(#1f8a52,#5fd497)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5fb,#0d0f17);--card:light-dark(#ffffff,#161a26);--pn:light-dark(#f1f2f8,#1d2232);--pn2:light-dark(#e6e8f2,#262c3f);
+--ink:light-dark(#151826,#eef0f7);--mut:light-dark(#646a80,#9aa1b5);--ln:light-dark(#e3e5ee,#2a3044);
+--ac:light-dark(#5b3df5,#8b7bff);--ac2:light-dark(#2f7cf6,#5aa2ff);--acs:light-dark(#efecff,#221f45);
+--bad:light-dark(#e0445a,#ff7d8f);--ok:light-dark(#139b6b,#4fd6a2);--sh:0 1px 2px #1a1d3a0d,0 8px 28px #1a1d3a14;
+--grad:linear-gradient(120deg,#5b3df5 0%,#3d5ef7 45%,#16a6e0 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
-.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.scroll{overflow-x:auto}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
-.hd{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;text-decoration:none;color:inherit;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
-.logo b{background:var(--ac);color:#fff;border-radius:6px;padding:1px 7px;font-size:15px}
-nav{display:flex;gap:6px;margin-inline-start:auto}
-nav a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;color:var(--mut);text-decoration:none;font-weight:500;white-space:nowrap;min-height:40px}
-nav a i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--pn2);color:var(--ink)}
-nav a[aria-current]{background:var(--acs);color:var(--ac)}nav a[aria-current] i{background:var(--ac);color:#fff}
-main.wrap{padding-top:clamp(28px,4vw,48px);padding-bottom:64px}
-h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance;font-weight:800}
-h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}h3{font-size:16px;margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 28px;font-size:17px}
-.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:860px){.grid,.g2{grid-template-columns:minmax(0,1fr)}nav{margin-inline-start:0;width:100%}}
-.card{background:var(--pn);border-radius:18px;padding:clamp(18px,2.4vw,26px)}
-.card.w{background:var(--bg);border:1px solid var(--ln)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--pn2);padding:5px;border-radius:12px;margin-bottom:18px}
-.seg button{border:0;background:transparent;min-height:42px;border-radius:9px;font-weight:600;color:var(--mut)}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
-button,.btn{font:inherit;font-size:16px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.go{background:var(--ac);border-color:var(--ac);color:#fff}
-button:disabled{opacity:.5;cursor:wait}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
-textarea{min-height:110px;resize:vertical}
-.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--ln);border-radius:14px;padding:26px 16px;text-align:center;background:var(--bg);cursor:pointer;margin:0;font-weight:500}
-.drop strong{font-size:17px}.drop span{color:var(--mut);font-size:14px;font-weight:400}
-.drop.over{border-color:var(--ac);background:var(--acs)}
-.hint{font-size:13px;color:var(--mut);margin-top:6px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.status{font-size:14px;color:var(--mut);min-height:20px;margin-top:10px}
-.chip{display:inline-flex;align-items:center;font:inherit;font-size:13px;min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);margin:3px 4px 3px 0;font-weight:500}
-button.chip{cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.miss{border-color:var(--bad);color:var(--bad)}.chip.have{border-color:var(--ok);color:var(--ok)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:max(4vw,16px)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .hidden{display:none!important}
-.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
-.ring{position:relative;width:150px;height:150px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero band */
+.band{background:var(--grad);color:#fff;position:relative;overflow:hidden;padding-bottom:110px}
+.band::before,.band::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.08;pointer-events:none}
+.band::before{width:520px;height:520px;right:-140px;top:-220px}.band::after{width:300px;height:300px;left:-120px;bottom:-160px}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;border-radius:11px;background:#ffffff26;display:grid;place-items:center;border:1px solid #ffffff40}
+nav{display:flex;gap:4px;margin-inline-start:auto;background:#ffffff1f;border:1px solid #ffffff2e;padding:4px;border-radius:14px;overflow-x:auto}
+nav a{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;color:#ffffffd9;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;min-height:40px}
+nav a:hover{background:#ffffff1a}
+nav a[aria-current]{background:#fff;color:#3d2fd0}
+.hero{position:relative;z-index:1;padding-top:clamp(18px,4vw,42px);max-width:760px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.03em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;font-size:18px;color:#ffffffd9;max-width:56ch}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.feats span{display:inline-flex;align-items:center;gap:7px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500}
+main.wrap{position:relative;z-index:3;margin-top:-84px;padding-bottom:56px}
+
+/* cards & controls */
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:clamp(18px,2.6vw,30px)}
+.card+.card{margin-top:18px}.grid>.card{margin-top:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.grid,.g3{grid-template-columns:minmax(0,1fr)}nav{margin-inline-start:0;width:100%}}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--ln)}
+.step:first-child{border-top:0;padding-top:4px}
+.num{width:44px;height:44px;border-radius:14px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:800;font-size:18px}
+.step h2{font-size:20px;margin:8px 0 12px;letter-spacing:-.01em}
+.step h2 small{font-weight:500;color:var(--mut);font-size:14px;margin-inline-start:6px}
+h1.pg{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.025em;margin:0 0 6px;font-weight:800}
+h2{font-size:19px;margin:0 0 14px;letter-spacing:-.01em}h3{font-size:16px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 22px}
+button,.btn{font:inherit;font-size:16px;min-height:48px;padding:10px 22px;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,box-shadow .12s}
+button:hover,.btn:hover{transform:translateY(-1px)}
+.go{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 20px #4b3df540}
+.ghost{background:transparent;border:0;color:var(--ac);padding-inline:12px}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--ln);border-radius:14px;background:var(--pn);color:var(--ink);transition:border-color .15s,background .15s}
+input:focus,select:focus,textarea:focus{background:var(--card);border-color:var(--ac);outline:none;box-shadow:0 0 0 4px var(--acs)}
+textarea{min-height:110px;resize:vertical}
+.search{position:relative}.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mut)}.search input{padding-left:46px;font-size:17px;min-height:54px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pn);padding:4px;border-radius:14px;margin-bottom:14px;width:100%;max-width:420px}
+.seg button{border:0;background:transparent;min-height:42px;border-radius:11px;font-weight:600;color:var(--mut);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.drop{display:flex;align-items:center;gap:16px;border:2px dashed var(--ln);border-radius:18px;padding:20px;background:var(--pn);cursor:pointer;margin:0;color:var(--ink);font-size:16px;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--ac);background:var(--acs)}
+.drop .ic{width:52px;height:52px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.drop strong{display:block}.drop span{color:var(--mut);font-size:14px;font-weight:400}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:14px 0 8px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:600px){.f2{grid-template-columns:1fr}}
+.chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--ink);margin:4px 6px 0 0;font-weight:500}
+button.chip{cursor:pointer}button.chip:hover{border-color:var(--ac);color:var(--ac);transform:none}
+.chip[aria-pressed=true],.chip[aria-pressed=true]:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip.miss{background:light-dark(#fdecef,#3a1820);border-color:transparent;color:var(--bad)}
+.chip.have{background:light-dark(#e6f7f0,#12352a);border-color:transparent;color:var(--ok)}
+.subs{margin-top:10px;padding:12px;border-radius:16px;background:var(--pn)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:20px;border-top:1px solid var(--ln)}
+.cta .go{flex:1 1 260px;min-height:56px;font-size:18px}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.status{font-size:14px;color:var(--mut);min-height:20px;margin-top:10px}
+.status:not(:empty){color:var(--ink);background:var(--pn);padding:10px 14px;border-radius:12px}
+details.more summary{cursor:pointer;color:var(--ac);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+details.more summary::-webkit-details-marker{display:none}
+
+/* results */
+.scorecard{background:var(--grad);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;box-shadow:0 18px 40px #3d2fd040}
+.scorecard .sub{color:#ffffffcc;margin:0}
+.scorecard h1{font-size:clamp(26px,3.6vw,38px);margin:0 0 6px;line-height:1.1;letter-spacing:-.02em}
+.ring{position:relative;width:148px;height:148px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font-size:44px;line-height:1;font-weight:800}.ring small{color:var(--mut);font-size:13px}
-.meter{height:10px;background:var(--pn2);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ac);border-radius:99px}
-.sk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.ring b{font-size:46px;line-height:1;font-weight:800}.ring small{font-size:13px;opacity:.85}
+.pill{display:inline-flex;flex-direction:column;align-items:center;background:#ffffff26;border:1px solid #ffffff40;border-radius:18px;padding:12px 18px}
+.pill b{font-size:30px;line-height:1}.pill small{opacity:.85;font-size:13px}
+@media(max-width:760px){.scorecard{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.sk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:14px;margin:12px 0}
 .sk .bar{position:relative;height:10px;background:var(--pn2);border-radius:99px}
-.sk .bar i{position:absolute;inset:0 auto 0 0;background:var(--ac);border-radius:99px}.sk .bar u{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--bad)}
+.sk .bar i{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:99px}.sk .bar u{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--bad)}
 .sk span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
-.fix{padding:14px 0;border-top:1px solid var(--ln)}.fix:first-of-type{border-top:0}
-.fix .b{color:var(--mut);text-decoration:line-through;font-size:14px}.fix .a{font-weight:500;margin:4px 0}
-.wk{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--ln)}
-.wk .t{font-weight:800;font-size:18px;color:var(--ac)}
-.wk ul{margin:6px 0;padding:0;list-style:none}.wk li label{display:flex;gap:10px;font-weight:400;font-size:15px;margin:6px 0;cursor:pointer}
+.meter{height:10px;background:var(--pn2);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.fix{padding:14px;border-radius:16px;background:var(--pn);margin-top:10px}
+.fix .b{color:var(--mut);text-decoration:line-through;font-size:14px}.fix .a{font-weight:600;margin:4px 0}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.act{display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:600}
+.act i{width:42px;height:42px;border-radius:12px;background:var(--acs);color:var(--ac);display:grid;place-items:center;flex:none}
+.act:hover{outline:2px solid var(--ac)}
+@media(max-width:700px){.acts{grid-template-columns:minmax(0,1fr)}}
+/* plan timeline */
+.tl{position:relative;padding-left:30px;margin-top:6px}.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--ln)}
+.wk{position:relative;padding:0 0 22px}
+.wk::before{content:"";position:absolute;left:-26px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--ac)}
+.wk .t{font-size:13px;font-weight:700;color:var(--ac);text-transform:none}
+.wk ul{margin:8px 0;padding:0;list-style:none}.wk li label{display:flex;gap:10px;font-weight:400;font-size:15px;margin:6px 0;cursor:pointer;color:var(--ink)}
 .wk li input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ac)}
-.chat{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow-y:auto;padding:2px}
-.msg{max-width:82%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;font-size:15px}
-.msg.ai{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
-.msg.me{background:var(--ac);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg.fb{background:var(--acs);align-self:flex-start;font-size:14px}.msg.fb b{color:var(--ac)}
+/* chat */
+.chatbox{display:flex;flex-direction:column;height:min(66vh,620px);padding:0;overflow:hidden}
+.chathd{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--ln)}
+.chathd .av{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800}
+.chat{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:18px 20px;background:var(--pn)}
+.msg{max-width:80%;padding:11px 15px;border-radius:18px;white-space:pre-wrap;font-size:15px;box-shadow:0 1px 2px #0000000f}
+.msg.ai{background:var(--card);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.me{background:var(--grad);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.msg.fb{background:var(--acs);align-self:flex-start;font-size:14px;border:1px dashed var(--ac)}.msg.fb b{color:var(--ac)}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--ln);background:var(--card)}
+.composer textarea{min-height:48px;height:48px;max-height:140px;border-radius:24px;padding:12px 18px;resize:none}
+.composer button{min-width:48px;padding:0 14px;border-radius:24px}
 .mic.on{background:var(--bad);border-color:var(--bad);color:#fff}
-pre.cv{white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:16px;font:15px/1.6 Onest,sans-serif;max-height:440px;overflow:auto}
-.job{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--ln)}
-.job .p{font-weight:800;font-size:20px;color:var(--ac)}
-.empty{text-align:center;padding:56px 16px}
-.demo{display:inline-block;font-size:12px;font-weight:600;background:var(--acs);color:var(--ac);padding:3px 10px;border-radius:99px;margin-bottom:10px}
-footer{color:var(--mut);font-size:13px;padding:24px 0;border-top:1px solid var(--ln)}
-@media(prefers-reduced-motion:no-preference){.view{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
-@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.wk{grid-template-columns:minmax(0,1fr);gap:2px}.sk{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}.job{grid-template-columns:3.5em minmax(0,1fr)}.job .row{grid-column:1/-1;margin-top:0}.msg{max-width:92%}nav a span{display:none}nav a[aria-current] span{display:inline}}
+pre.cv{white-space:pre-wrap;background:var(--pn);border-radius:16px;padding:18px;font:15px/1.6 Onest,sans-serif;max-height:440px;overflow:auto;margin:0}
+/* jobs */
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.job{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:20px;display:flex;flex-direction:column;gap:10px}
+.job .p{align-self:flex-start;background:var(--acs);color:var(--ac);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
+.job .row{margin-top:auto}.job .btn{flex:1;min-height:44px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar select{width:auto;flex:1 1 200px}
+.check{display:flex;gap:8px;align-items:center;margin:0;font-weight:500;color:var(--ink);font-size:15px}.check input{width:20px;height:20px;accent-color:var(--ac)}
+.empty{text-align:center;padding:48px 16px}
+.demo{display:inline-block;font-size:12px;font-weight:700;background:#ffffff2e;color:#fff;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.card .demo{background:var(--acs);color:var(--ac)}
+footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:4px}.num{width:36px;height:36px;font-size:15px;border-radius:11px}.sk{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}.msg{max-width:90%}nav a span{display:none}nav a[aria-current] span{display:inline}.band{padding-bottom:96px}.hero p{font-size:16px}}
 </style></head>
 <body>
-<header><div class="wrap hd">
-  <a class="logo" href="#cv">Jumys<b>AI</b></a>
-  <nav class="scroll" aria-label="Қадамдар">
-    <a href="#cv" data-v="cv"><i>1</i><span>Резюме</span></a>
-    <a href="#analysis" data-v="analysis"><i>2</i><span>Талдау</span></a>
-    <a href="#plan" data-v="plan"><i>3</i><span>Жоспар</span></a>
-    <a href="#interview" data-v="interview"><i>4</i><span>Сұхбат</span></a>
-    <a href="#jobs" data-v="jobs"><i>5</i><span>Вакансиялар</span></a>
-  </nav>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12l15-8-6 16-2-7z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</svg>
+
+<div class="band">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#cv"><i><svg class="i"><use href="#i-spark"/></svg></i>Jumys.AI</a>
+      <nav aria-label="Қадамдар">
+        <a href="#cv" data-v="cv"><svg class="i"><use href="#i-file"/></svg><span>Резюме</span></a>
+        <a href="#analysis" data-v="analysis"><svg class="i"><use href="#i-chart"/></svg><span>Талдау</span></a>
+        <a href="#plan" data-v="plan"><svg class="i"><use href="#i-plan"/></svg><span>Жоспар</span></a>
+        <a href="#interview" data-v="interview"><svg class="i"><use href="#i-chat"/></svg><span>Сұхбат</span></a>
+        <a href="#jobs" data-v="jobs"><svg class="i"><use href="#i-bag"/></svg><span>Вакансиялар</span></a>
+      </nav>
+    </header>
+    <div class="hero" id="hero">
+      <h1 id="hero-t">Резюмеңді AI тексерсін</h1>
+      <p id="hero-p">Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.</p>
+      <div class="feats" id="hero-f"><span><svg class="i"><use href="#i-chart"/></svg>CV балы</span><span><svg class="i"><use href="#i-plan"/></svg>Оқу жоспары</span><span><svg class="i"><use href="#i-chat"/></svg>Сұхбат</span><span><svg class="i"><use href="#i-bag"/></svg>Вакансиялар</span></div>
+    </div>
+  </div>
+</div>
 
 <main class="wrap">
 <section id="v-cv" class="view">
-  <h1>Резюмеңді AI-ға тексерт</h1>
-  <p class="sub">Мамандықты таңда — не жетіспейтінін көресің.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="seg" role="group" aria-label="Режим">
-        <button id="m-file" aria-pressed="true">Резюме бар</button>
-        <button id="m-form" aria-pressed="false">Резюме жоқ</button>
+  <div class="card">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Мамандықты таңда</h2>
+        <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="role" list="roles" autocomplete="off" placeholder="Мысалы: Сәулетші, Бухгалтер, Программист" aria-label="Мамандық"></div>
+        <datalist id="roles"></datalist>
+        <div id="sectors" style="margin-top:8px"></div>
       </div>
-      <div id="p-file">
-        <label class="drop" id="drop" for="file"><strong>Файлды таста немесе таңда</strong><span>PDF, DOCX, TXT</span>
-          <input type="file" id="file" accept=".pdf,.docx,.txt" class="hidden"></label>
-        <label for="cvtext">Немесе мәтінді қой</label>
-        <textarea id="cvtext" style="min-height:150px"></textarea>
-      </div>
-      <div id="p-form" class="hidden">
-        <div class="g2" style="gap:0 14px">
-          <div><label for="f-name">Аты-жөні</label><input id="f-name" autocomplete="name"></div>
-          <div><label for="f-edu">Оқу орны, курс</label><input id="f-edu" placeholder="ҚазБСҚА, 3-курс"></div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>Резюме</h2>
+        <div class="seg" role="group" aria-label="Режим">
+          <button id="m-file" aria-pressed="true">Менде резюме бар</button>
+          <button id="m-form" aria-pressed="false">Резюме жоқ</button>
         </div>
-        <label for="f-skills">Дағдылар</label><input id="f-skills" placeholder="AutoCAD, Excel, Revit">
-        <label for="f-exp">Тәжірибе</label><textarea id="f-exp" placeholder="Практика, жұмыс, жобалар"></textarea>
-        <div class="g2" style="gap:0 14px">
-          <div><label for="f-ach">Жетістіктер</label><input id="f-ach"></div>
-          <div><label for="f-lang">Тілдер</label><input id="f-lang" placeholder="қаз, орыс, ағыл B1"></div>
+        <div id="p-file">
+          <label class="drop" id="drop" for="file"><div class="ic"><svg class="i" style="width:26px;height:26px"><use href="#i-up"/></svg></div><div><strong>Файлды осында таста</strong><span>немесе басып таңда · PDF, DOCX, TXT</span></div>
+            <input type="file" id="file" accept=".pdf,.docx,.txt" class="hidden"></label>
+          <div class="or">немесе мәтінді қой</div>
+          <textarea id="cvtext" style="min-height:140px" aria-label="Резюме мәтіні" placeholder="Резюме мәтіні…"></textarea>
+        </div>
+        <div id="p-form" class="hidden">
+          <div class="f2">
+            <div><label for="f-name">Аты-жөні</label><input id="f-name" autocomplete="name"></div>
+            <div><label for="f-edu">Оқу орны, курс</label><input id="f-edu" placeholder="ҚазБСҚА, 3-курс"></div>
+          </div>
+          <label for="f-skills">Дағдылар</label><input id="f-skills" placeholder="AutoCAD, Excel, Revit">
+          <label for="f-exp">Тәжірибе</label><textarea id="f-exp" style="min-height:90px" placeholder="Практика, жұмыс, жобалар"></textarea>
+          <div class="f2">
+            <div><label for="f-ach">Жетістіктер</label><input id="f-ach"></div>
+            <div><label for="f-lang">Тілдер</label><input id="f-lang" placeholder="қаз, орыс, ағыл B1"></div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="card w">
-      <h2>Мамандық</h2>
-      <input id="role" list="roles" autocomplete="off" placeholder="Іздеу: Архитектор, Бухгалтер…" aria-label="Мамандық">
-      <datalist id="roles"></datalist>
-      <div id="sectors" style="margin-top:10px"></div>
-      <label for="vac">Вакансия мәтіні <span style="font-weight:400;color:var(--mut)">(міндетті емес)</span></label>
-      <textarea id="vac" style="min-height:80px" placeholder="hh.kz-тен көшіріп қой"></textarea>
-      <div class="row">
-        <button class="go" id="run" style="flex:1">Талдау</button>
-        <button id="demo">Демо</button>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <details class="more"><summary>Вакансия мәтінін қосу <span style="color:var(--mut);font-weight:400">· міндетті емес</span></summary>
+          <textarea id="vac" style="min-height:90px;margin-top:10px" placeholder="hh.kz-тен вакансия мәтінін көшіріп қой" aria-label="Вакансия мәтіні"></textarea>
+        </details>
       </div>
-      <div class="status" id="st" role="status"></div>
     </div>
+    <div class="cta">
+      <button class="go" id="run"><svg class="i"><use href="#i-spark"/></svg>AI талдау</button>
+      <button id="demo">Демо мысал</button>
+    </div>
+    <div class="status" id="st" role="status"></div>
   </div>
 </section>
 
@@ -147,23 +240,21 @@ footer{color:var(--mut);font-size:13px;padding:24px 0;border-top:1px solid var(-
 <section id="v-plan" class="view hidden"><div id="pl"></div></section>
 
 <section id="v-interview" class="view hidden">
-  <h1>Жаттығу сұхбаты</h1>
-  <p class="sub">5 сұрақ. Әр жауапқа балл мен кеңес.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="chat" id="chat" aria-live="polite"><div class="msg ai">«Бастау» батырмасын бас.</div></div>
-      <label for="ans" class="hidden">Жауап</label>
-      <textarea id="ans" style="margin-top:14px;min-height:90px" placeholder="Жауабың…"></textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="go" id="send" disabled>Жіберу</button>
-        <button class="mic hidden" id="mic" aria-pressed="false">Микрофон</button>
-        <span class="status" id="ist" style="margin:0"></span>
+  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+    <div class="card chatbox">
+      <div class="chathd"><div class="av">HR</div><div><h3 style="margin:0">AI жұмыс беруші</h3><div class="hint" style="margin:0" id="ist">5 сұрақ · әр жауапқа балл</div></div></div>
+      <div class="chat" id="chat" aria-live="polite"><div class="msg ai">Сәлем! «Бастау» батырмасын бас — сұхбатты бастаймыз.</div></div>
+      <div class="composer">
+        <textarea id="ans" placeholder="Жауабың…" aria-label="Жауап"></textarea>
+        <button class="mic hidden" id="mic" aria-pressed="false" aria-label="Микрофон"><svg class="i"><use href="#i-mic"/></svg></button>
+        <button class="go" id="send" disabled aria-label="Жіберу"><svg class="i"><use href="#i-send"/></svg></button>
       </div>
     </div>
-    <div class="card w">
+    <div class="card">
+      <h2>Сұхбат баптауы</h2>
       <label for="ilvl" style="margin-top:0">Сұрақтар түрі</label>
       <select id="ilvl"><option>Аралас</option><option>HR сұрақтары</option><option>Кәсіби сұрақтар</option></select>
-      <div class="row"><button class="go" id="istart">Бастау</button><button id="ifin" disabled>Аяқтау</button></div>
+      <div class="row"><button class="go" id="istart" style="flex:1">Бастау</button><button id="ifin" disabled>Аяқтау</button></div>
       <p class="hint">Кеңес: STAR — жағдай, міндет, әрекет, нәтиже.</p>
       <div id="isum"></div>
     </div>
@@ -171,20 +262,18 @@ footer{color:var(--mut);font-size:13px;padding:24px 0;border-top:1px solid var(-
 </section>
 
 <section id="v-jobs" class="view hidden">
-  <h1>Саған сай вакансиялар</h1>
-  <p class="sub">AI лауазымдарды таңдайды, сілтеме hh.kz-ті ашады.</p>
-  <div class="card w">
-    <div class="row" style="margin-top:0">
-      <select id="jcity" style="width:auto;flex:1 1 180px" aria-label="Қала"><option value="40">Бүкіл Қазақстан</option><option value="160">Алматы</option><option value="159">Астана</option></select>
-      <label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:500"><input type="checkbox" id="jnoexp" style="width:20px;height:20px" checked>Тәжірибесіз</label>
-      <button class="go" id="jfind">Табу</button>
+  <div class="card">
+    <div class="toolbar">
+      <select id="jcity" aria-label="Қала"><option value="40">Бүкіл Қазақстан</option><option value="160">Алматы</option><option value="159">Астана</option></select>
+      <label class="check"><input type="checkbox" id="jnoexp" checked>Тәжірибесіз</label>
+      <button class="go" id="jfind"><svg class="i"><use href="#i-search"/></svg>Вакансия табу</button>
     </div>
     <div class="status" id="jst"></div>
-    <div id="jlist"></div>
   </div>
+  <div class="jobs" id="jlist"></div>
 </section>
 </main>
-<footer><div class="wrap">Jumys.AI — «Основы ИИ» оқу жобасы · <span id="ai-note">AI тексерілуде…</span></div></footer>
+<footer>Jumys.AI · «Основы ИИ» оқу жобасы · <span id="ai-note">AI тексерілуде…</span></footer>
 
 <script>
 {
@@ -235,7 +324,7 @@ function formText(){const g=id=>$('#'+id).value.trim();return `Аты-жөні: 
 /* roles */
 $('#roles').innerHTML=ALLR.map(r=>`<option value="${esc(r)}"></option>`).join('');
 let openSec=null;
-function drawSec(){const ks=Object.keys(SECT);$('#sectors').innerHTML=ks.map((k,i)=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${openSec===i}">${esc(k)}</button>`).join('')+(openSec!==null?`<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--ln)">${SECT[ks[openSec]].map(r=>`<button type="button" class="chip" data-r="${esc(r)}">${esc(short(r))}</button>`).join('')}</div>`:'')}
+function drawSec(){const ks=Object.keys(SECT);$('#sectors').innerHTML=ks.map((k,i)=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${openSec===i}">${esc(k)}</button>`).join('')+(openSec!==null?`<div class="subs">${SECT[ks[openSec]].map(r=>`<button type="button" class="chip" data-r="${esc(r)}">${esc(short(r))}</button>`).join('')}</div>`:'')}
 $('#sectors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s!=null){const i=+b.dataset.s;openSec=openSec===i?null:i;drawSec()}else if(b.dataset.r){$('#role').value=b.dataset.r;save();openSec=null;drawSec()}});
 drawSec();
 
@@ -304,40 +393,42 @@ async function analyze(){
 }
 
 /* ---------- render ---------- */
-function ring(v,lbl){const c=2*Math.PI*62;return `<div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--pn2)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}"/></svg><div><b>${v}</b><small>${lbl}</small></div></div>`}
+function ring(v,lbl,light){const c=2*Math.PI*62,tr=light?'var(--pn2)':'#ffffff38',fg=light?'url(#rg)':'#fff';return `<div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3df5"/><stop offset="1" stop-color="#16a6e0"/></linearGradient></defs><circle cx="75" cy="75" r="62" fill="none" stroke="${tr}" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}"/></svg><div><b>${v}</b><small>${lbl}</small></div></div>`}
 function render(){
   const R=S.res;
-  if(!R){const e=w=>`<div class="empty"><h1>${w}</h1><p class="sub">Алдымен резюмені талда немесе демоны көр.</p><a class="btn go" href="#cv">Резюмеге өту</a></div>`;$('#an').innerHTML=e('Талдау әзірге жоқ');$('#pl').innerHTML=e('Жоспар әзірге жоқ');return}
-  const tag=S.demo?'<span class="demo">Демо · ойдан құрастырылған студент</span>':'';
+  if(!R){const e=w=>`<div class="card empty"><h1 class="pg">${w}</h1><p class="sub">Алдымен резюмені талда немесе демо мысалды көр.</p><a class="btn go" href="#cv">Резюмеге өту</a></div>`;$('#an').innerHTML=e('Талдау әзірге жоқ');$('#pl').innerHTML=e('Жоспар әзірге жоқ');return}
+  const tag=S.demo?'<span class="demo">Демо · ойдан құрастырылған студент</span><br>':'';
   const gap=R.skills.filter(s=>s.need-s.have>=20),ok=R.skills.filter(s=>s.need-s.have<20);
-  $('#an').innerHTML=`${tag}<h1>${esc(short(R.role||role()))}</h1><p class="sub">${esc(R.name)}</p>
-  <div class="grid">
-   <div class="card">
-    <div class="top">${ring(R.score,'CV балы')}
-     <div><p style="margin:0 0 14px;font-size:17px">${esc(R.summary)}</p>
-      <div class="sk" style="grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.4em"><span>Сәйкестік</span><div class="meter"><i style="width:${R.match}%"></i></div><span>${R.match}%</span></div></div></div>
-    <div class="fig" id="radar-box" style="margin-top:14px"><svg id="radar" role="img" aria-label="Дағдылар радары"></svg></div>
-    <p class="hint" style="text-align:center">Көк — қазіргі деңгей · сұр — қажетті деңгей</p>
-   </div>
-   <div class="card w">
-    <h2>Дағдылар</h2>
+  $('#an').innerHTML=`<div class="scorecard">${ring(R.score,'CV балы')}
+    <div>${tag}<h1>${esc(short(R.role||role()))}</h1><p class="sub">${esc(R.name)}</p><p style="margin:12px 0 0;font-size:17px">${esc(R.summary)}</p></div>
+    <div class="pill"><b>${R.match}%</b><small>сәйкестік</small></div></div>
+  <div class="grid" style="margin-top:18px">
+   <div class="card"><h2>Дағдылар картасы</h2><div class="fig" id="radar-box"><svg id="radar" role="img" aria-label="Дағдылар радары"></svg></div><p class="hint" style="text-align:center">Түсті аймақ — қазіргі деңгей · пунктир — қажетті деңгей</p></div>
+   <div class="card"><h2>Дағдылар</h2>
     ${R.skills.map(s=>`<div class="sk"><span>${esc(s.name)}</span><div class="bar"><i style="width:${s.have}%"></i><u style="left:calc(${s.need}% - 1.5px)"></u></div><span>${s.have}/${s.need}</span></div>`).join('')}
-    <div style="margin-top:14px">${gap.map(s=>`<span class="chip miss">${esc(s.name)}</span>`).join('')}${ok.map(s=>`<span class="chip have">✓ ${esc(s.name)}</span>`).join('')}</div>
+    <h3 style="margin-top:18px">Дамыту керек</h3><div>${gap.map(s=>`<span class="chip miss">${esc(s.name)}</span>`).join('')||'<span class="hint">—</span>'}</div>
+    <h3 style="margin-top:12px">Бар дағдылар</h3><div>${ok.map(s=>`<span class="chip have">✓ ${esc(s.name)}</span>`).join('')||'<span class="hint">—</span>'}</div>
    </div>
   </div>
-  <div class="g2" style="margin-top:18px">
-   <div class="card w"><h2>CV түзетулері</h2>${R.issues.map(i=>`<div class="fix"><div class="b">${esc(i.before)}</div><div class="a">→ ${esc(i.after)}</div><div class="hint" style="margin:0">${esc(i.why)}</div></div>`).join('')}</div>
-   <div class="card w"><h2>Күшті жақтар</h2>${R.strengths.map(x=>`<span class="chip have">${esc(x)}</span>`).join('')}
-    <div class="row"><a class="btn go" href="#plan">Жоспар</a><a class="btn" href="#interview">Сұхбат</a><a class="btn" href="#jobs">Вакансиялар</a></div></div>
+  <div class="grid" style="margin-top:18px">
+   <div class="card"><h2>CV түзетулері</h2>${R.issues.map(i=>`<div class="fix"><div class="b">${esc(i.before)}</div><div class="a">→ ${esc(i.after)}</div><div class="hint" style="margin:0">${esc(i.why)}</div></div>`).join('')}</div>
+   <div class="card"><h2>Күшті жақтарың</h2><div>${R.strengths.map(x=>`<span class="chip have">${esc(x)}</span>`).join('')}</div></div>
   </div>
-  ${R.cv?`<div class="card w" style="margin-top:18px"><h2>Дайын резюме</h2><pre class="cv">${esc(R.cv)}</pre><div class="row"><button id="cpy">Көшіру</button><button id="dl">Жүктеу (.txt)</button><span class="status" id="cst" style="margin:0"></span></div></div>`:''}`;
+  <div class="acts">
+   <a class="act" href="#plan"><i><svg class="i"><use href="#i-plan"/></svg></i>Оқу жоспары</a>
+   <a class="act" href="#interview"><i><svg class="i"><use href="#i-chat"/></svg></i>Сұхбатқа дайындал</a>
+   <a class="act" href="#jobs"><i><svg class="i"><use href="#i-bag"/></svg></i>Вакансия табу</a>
+  </div>
+  ${R.cv?`<div class="card" style="margin-top:18px"><h2>AI жасаған резюме</h2><pre class="cv">${esc(R.cv)}</pre><div class="row"><button id="cpy">Көшіру</button><button id="dl">Жүктеу (.txt)</button><span class="status" id="cst" style="margin:0"></span></div></div>`:''}`;
   drawRadar();renderPlan();
 }
 function renderPlan(){
-  const R=S.res;if(!R)return;const tot=R.plan.reduce((n,p)=>n+p.tasks.length,0),dn=Object.values(S.done).filter(Boolean).length;
-  $('#pl').innerHTML=`${S.demo?'<span class="demo">Демо</span>':''}<h1>Оқу жоспары</h1><p class="sub">${esc(short(R.role||''))} · ${dn}/${tot} орындалды</p>
-  <div class="meter" style="max-width:420px;margin-bottom:18px"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div>
-  <div class="card w">${R.plan.map((p,i)=>`<div class="wk"${i?'':' style="border-top:0"'}><div class="t">${esc(p.week)}</div><div><h3>${esc(p.topic)}</h3><ul>${p.tasks.map((t,j)=>`<li><label><input type="checkbox" data-k="${i}-${j}" ${S.done[i+'-'+j]?'checked':''}>${esc(t)}</label></li>`).join('')}</ul><div class="hint">${esc(p.resource)}</div></div></div>`).join('')}</div>`;
+  const R=S.res;if(!R)return;const tot=R.plan.reduce((n,p)=>n+p.tasks.length,0),dn=Object.values(S.done).filter(Boolean).length,pc=tot?Math.round(dn/tot*100):0;
+  $('#pl').innerHTML=`<div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+   <div class="card">${S.demo?'<span class="demo">Демо</span>':''}<h2>${esc(short(R.role||''))}</h2>
+    <div class="tl">${R.plan.map((p,i)=>`<div class="wk"><div class="t">${esc(p.week)}</div><h3>${esc(p.topic)}</h3><ul>${p.tasks.map((t,j)=>`<li><label><input type="checkbox" data-k="${i}-${j}" ${S.done[i+'-'+j]?'checked':''}>${esc(t)}</label></li>`).join('')}</ul><div class="hint" style="margin:0">Ресурс: ${esc(p.resource)}</div></div>`).join('')}</div></div>
+   <div class="card" style="text-align:center"><h2>Прогресс</h2><div style="display:grid;place-items:center">${ring(pc,'%',true)}</div><p class="sub" style="margin:12px 0 0">${dn} / ${tot} тапсырма орындалды</p></div>
+  </div>`;
 }
 let ro=null;
 function drawRadar(){
@@ -350,7 +441,7 @@ function drawRadar(){
       const[lx,ly]=pt(i,120),c=Math.cos(ang(i)),anc=Math.abs(c)<.2?'middle':c>0?'start':'end',lab=W<520&&x.name.length>11?x.name.slice(0,10)+'…':x.name;
       g+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" dominant-baseline="middle" font-size="13" fill="var(--mut)">${esc(lab)}</text>`});
     g+=`<polygon points="${poly('need')}" fill="var(--pn2)" fill-opacity=".9" stroke="var(--mut)" stroke-dasharray="4 3"/>`;
-    g+=`<polygon points="${poly('have')}" fill="var(--ac)" fill-opacity=".35" stroke="var(--ac)" stroke-width="2"/>`;
+    g+=`<polygon points="${poly('have')}" fill="var(--ac)" fill-opacity=".28" stroke="var(--ac)" stroke-width="2.5"/>`;
     sk.forEach((x,i)=>{const[a,b]=pt(i,x.have);g+=`<circle cx="${a}" cy="${b}" r="4" fill="var(--ac)"/>`});
     s.innerHTML=g};
   if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(s);draw();
@@ -360,7 +451,7 @@ function drawRadar(){
 const DEMO_Q=['Өзің туралы қысқаша айтып бер.','Неге осы мамандықты таңдадың?','Командадағы қиын жағдай және оны қалай шешкенің?','Ең мықты кәсіби дағдың қандай? Мысал келтір.','5 жылдан кейін өзіңді қай жерде көресің?'];
 let demoInt=false;
 function addMsg(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('#chat').appendChild(d);$('#chat').scrollTop=1e6}
-const ist=t=>$('#ist').textContent=t;
+const ist=t=>$('#ist').textContent=t||'5 сұрақ · әр жауапқа балл';
 const trans=()=>S.chat.map((t,i)=>`${i+1}-сұрақ: ${t.q}\nЖауап: ${t.a||'(әлі жоқ)'}`).join('\n');
 const ctx=()=>`Лауазым: ${(S.res&&S.res.role)||role()||'жалпы'}. Сұхбат түрі: ${$('#ilvl').value}.${S.res?' Кандидат дағдылары: '+S.res.skills.map(s=>s.name+' '+s.have+'/'+s.need).join(', ')+'.':''}`;
 async function istart(){
@@ -384,7 +475,7 @@ async function isend(){
 async function ifin(){
   const sc=S.chat.filter(t=>t.fb).map(t=>t.fb.score);if(!sc.length){$('#isum').innerHTML='<p class="hint">Алдымен кемінде бір сұраққа жауап бер.</p>';return}
   $('#send').disabled=true;$('#ifin').disabled=true;const avg=(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1);
-  $('#isum').innerHTML=`<div style="margin-top:18px">${ring(Math.round(avg*10),'/100')}</div><p id="itips" class="hint">Қорытынды дайындалуда…</p>`;
+  $('#isum').innerHTML=`<div style="margin-top:18px">${ring(Math.round(avg*10),'/100',true)}</div><p id="itips" class="hint">Қорытынды дайындалуда…</p>`;
   try{const r=await askJSON(`Сен карьера кеңесшісісің. ${ctx()}\nСұхбат:\n${S.chat.map(t=>`С: ${t.q}\nЖ: ${t.a||''}\nБалл: ${t.fb?t.fb.score:'-'}`).join('\n')}\nҚысқа қорытынды. ТЕК JSON: {"summary":"1 сөйлем","tips":["3 қысқа кеңес"]}`,'quick');
     $('#itips').outerHTML=`<p>${esc(r.summary)}</p><ul style="padding-inline-start:20px;margin:0">${(Array.isArray(r.tips)?r.tips:[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`}
   catch(e){$('#itips').textContent=errMsg(e)}
@@ -393,7 +484,7 @@ async function ifin(){
 /* ---------- jobs ---------- */
 function jobLinks(q){const e=encodeURIComponent(q),a=$('#jcity').value,ne=$('#jnoexp').checked,city=a==='160'?'Almaty':a==='159'?'Astana':'Kazakhstan';
   return{hh:`https://hh.kz/search/vacancy?text=${e}&area=${a}${ne?'&experience=noExperience':''}`,li:`https://www.linkedin.com/jobs/search/?keywords=${e}&location=${encodeURIComponent(city)}${ne?'&f_E=1%2C2':''}`}}
-function renderJobs(){$('#jlist').innerHTML=(S.jobs||[]).map(j=>{const l=jobLinks(j.q);return `<div class="job"><div class="p">${j.fit?j.fit+'%':''}</div><div><h3 style="margin:0">${esc(short(j.kk||j.q))}</h3>${j.why?`<div class="hint" style="margin:2px 0 0">${esc(j.why)}</div>`:''}</div><div class="row" style="margin:0"><a class="btn go" href="${esc(l.hh)}" target="_blank" rel="noopener">hh.kz</a><a class="btn" href="${esc(l.li)}" target="_blank" rel="noopener">LinkedIn</a></div></div>`}).join('')}
+function renderJobs(){$('#jlist').innerHTML=(S.jobs||[]).map(j=>{const l=jobLinks(j.q);return `<div class="job">${j.fit?`<span class="p">${j.fit}% сәйкес</span>`:''}<h3 style="margin:0;font-size:18px">${esc(short(j.kk||j.q))}</h3>${j.why?`<div class="hint" style="margin:0">${esc(j.why)}</div>`:''}<div class="row"><a class="btn go" href="${esc(l.hh)}" target="_blank" rel="noopener">hh.kz</a><a class="btn" href="${esc(l.li)}" target="_blank" rel="noopener">LinkedIn</a></div></div>`}).join('')}
 async function jfind(){
   const r=(S.res&&S.res.role)||role();if(!r){$('#jst').textContent='Алдымен мамандықты таңда.';return}
   const base=[{q:hhq(r),kk:r,why:'Таңдаған мамандығың',fit:S.res?S.res.match:0},{q:hhq(r)+' стажер',kk:short(r)+' — стажировка',why:'Тәжірибе жинауға'}];
@@ -430,7 +521,8 @@ $('#mic').onclick=()=>{if(!DIC)return;if(listening){DIC.stop().catch(()=>{});ret
 
 /* ---------- routing & events ---------- */
 const VIEWS=['cv','analysis','plan','interview','jobs'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.scrollTo(0,0)}
+const HERO={cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Саған сай вакансиялар','AI лауазым таңдайды, сілтеме hh.kz-ті ашады.']};
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#hero-t').textContent=HERO[v][0];$('#hero-p').textContent=HERO[v][1];$('#hero-f').classList.toggle('hidden',v!=='cv');window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#m-file').onclick=()=>{setMode('file');save()};$('#m-form').onclick=()=>{setMode('form');save()};
 FIELDS.forEach(id=>$('#'+id).addEventListener('input',save));

@@ -269,13 +269,13 @@ async function viaClaude(p,tier){const o={modelTier:tier||'default'};if(typeof C
 async function askJSON(p,tier){
   if(mode==='claude'&&CL)return viaClaude(p,tier);
   if(mode!=='claude'){try{const r=await viaServer(p);mode='server';aiNote('AI: Google Gemini');return r}catch(e){
-    if(e.code==='rate_limited'||e.code==='timeout'){mode='server';await sleep(1500);return viaServer(p)}
+    if(e.code==='rate_limited'||e.code==='timeout'||e instanceof SyntaxError||(e&&/JSON/.test(e.message||''))){mode='server';await sleep(1500);return viaServer(p)}
     if(e.code!=='network')throw e}}
   if(!CL)CL=await claudeCap('sample',6000);
   if(CL){mode='claude';aiNote('AI: Claude');return viaClaude(p,tier)}
   throw{code:'no_ai'};
 }
-const errMsg=e=>e&&e.code==='rate_limited'?'AI қазір бос емес (сұраныс көп). Бір минуттан соң қайтала немесе «Демо»-ны бас.':e&&e.code==='timeout'?'AI уақытында жауап бермеді. Тағы бір рет «Талдау»-ды бас.':e&&(e.code==='no_ai'||e.code==='network')?'AI қосылмады. Сайтты сілтеме арқылы аш. «Демо» жұмыс істейді.':e&&e.code==='not_granted'?'AI-ға рұқсат берілмеді.':'Қате: '+((e&&e.message)||e);
+const errMsg=e=>e instanceof SyntaxError||(e&&/JSON/.test(e.message||'')&&!e.code)?'AI жауабы бұзылып келді. Тағы бір рет «Талдау»-ды бас.':e&&e.code==='rate_limited'?'AI қазір бос емес (сұраныс көп). Бір минуттан соң қайтала немесе «Демо»-ны бас.':e&&e.code==='timeout'?'AI уақытында жауап бермеді. Тағы бір рет «Талдау»-ды бас.':e&&(e.code==='no_ai'||e.code==='network')?'AI қосылмады. Сайтты сілтеме арқылы аш. «Демо» жұмыс істейді.':e&&e.code==='not_granted'?'AI-ға рұқсат берілмеді.':'Қате: '+((e&&e.message)||e);
 
 function anPrompt(text,r,vac,isForm){return `Сен Қазақстандағы студенттерге көмектесетін тәжірибелі карьера кеңесшісісің. Жауапты ТЕК қазақ тілінде және ТЕК бір JSON нысаны түрінде қайтар.
 Мақсатты лауазым: ${r}

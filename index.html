@@ -135,13 +135,29 @@ pre.cv{white-space:pre-wrap;background:var(--pn);border-radius:16px;padding:18px
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
 .job{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:20px;display:flex;flex-direction:column;gap:10px}
 .job .p{align-self:flex-start;background:var(--acs);color:var(--ac);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
-.job .row{margin-top:auto}.job .btn{flex:1;min-height:44px}
+.job .row{margin-top:auto}.job .row>*{flex:1 1 120px;min-height:44px;padding-inline:12px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .toolbar select{width:auto;flex:1 1 200px}
 .check{display:flex;gap:8px;align-items:center;margin:0;font-weight:500;color:var(--ink);font-size:15px}.check input{width:20px;height:20px;accent-color:var(--ac)}
 .empty{text-align:center;padding:48px 16px}
 .demo{display:inline-block;font-size:12px;font-weight:700;background:#ffffff2e;color:#fff;padding:4px 12px;border-radius:99px;margin-bottom:10px}
 .card .demo{background:var(--acs);color:var(--ac)}
+.testlink{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--acs);color:var(--ac);text-decoration:none;font-size:15px}
+.testlink:hover{outline:2px solid var(--ac)}
+.tcard{max-width:820px;margin:0 auto}
+.thead{display:flex;justify-content:space-between;align-items:center}
+.thead .ghost{min-height:40px;padding:0 8px}
+h2.tq{text-align:center;font-size:clamp(22px,3vw,28px);margin:0 0 22px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{min-height:64px;border-radius:16px;border:2px solid var(--ln);background:var(--card);font-size:16px;font-weight:600;padding:12px 16px;text-align:center}
+.opt:hover{border-color:var(--ac);color:var(--ac)}
+.opt[aria-pressed=true]{border-color:var(--ac);background:var(--acs);color:var(--ac)}
+.scale{display:flex;gap:10px;justify-content:center}.scale .opt{width:64px;height:64px;font-size:22px;padding:0;flex:none}
+.scl{display:flex;justify-content:space-between;max-width:360px;margin:8px auto 0;color:var(--mut);font-size:13px}
+.tres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:10px}
+@media(max-width:700px){.tres{grid-template-columns:minmax(0,1fr)}.scale .opt{width:52px;height:52px}}
+.tbadge{display:inline-block;background:var(--grad);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--pn2);border-top-color:var(--ac);margin:0 auto 12px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
 @media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:4px}.num{width:36px;height:36px;font-size:15px;border-radius:11px}.sk{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}.msg{max-width:90%}nav a span{display:none}nav a[aria-current] span{display:inline}.band{padding-bottom:96px}.hero p{font-size:16px}}
@@ -156,6 +172,7 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12l15-8-6 16-2-7z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 </svg>
@@ -165,6 +182,7 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
     <header>
       <a class="logo" href="#cv"><i><svg class="i"><use href="#i-spark"/></svg></i>Jumys.AI</a>
       <nav aria-label="Қадамдар">
+        <a href="#test" data-v="test"><svg class="i"><use href="#i-compass"/></svg><span>Тест</span></a>
         <a href="#cv" data-v="cv"><svg class="i"><use href="#i-file"/></svg><span>Резюме</span></a>
         <a href="#analysis" data-v="analysis"><svg class="i"><use href="#i-chart"/></svg><span>Талдау</span></a>
         <a href="#plan" data-v="plan"><svg class="i"><use href="#i-plan"/></svg><span>Жоспар</span></a>
@@ -190,6 +208,7 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
         <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="role" list="roles" autocomplete="off" placeholder="Мысалы: Сәулетші, Бухгалтер, Программист" aria-label="Мамандық"></div>
         <datalist id="roles"></datalist>
         <div id="sectors" style="margin-top:8px"></div>
+        <a class="testlink" href="#test"><svg class="i"><use href="#i-compass"/></svg>Қай мамандық саған сай екенін білмейсің бе? <b>Тест тапсыр →</b></a>
       </div>
     </div>
     <div class="step">
@@ -233,6 +252,15 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
       <button id="demo">Демо мысал</button>
     </div>
     <div class="status" id="st" role="status"></div>
+  </div>
+</section>
+
+<section id="v-test" class="view hidden">
+  <div class="card tcard">
+    <div class="thead"><button class="ghost" id="tback" aria-label="Артқа">← Артқа</button><span id="tcount" class="hint" style="margin:0">1 / 10</span></div>
+    <div class="meter" style="margin:10px 0 24px"><i id="tprog" style="width:0%"></i></div>
+    <div id="tbody"></div>
+    <div class="row" style="justify-content:center"><button class="go hidden" id="tnext" style="min-width:200px">Келесі</button></div>
   </div>
 </section>
 
@@ -519,9 +547,98 @@ function setupMic(d){if(!d||DIC)return;DIC=d;const m=$('#mic');m.classList.remov
   d.onState(({state})=>{listening=state==='listening';m.classList.toggle('on',listening);m.setAttribute('aria-pressed',listening);m.textContent=listening?'Тоқтату':'Микрофон'})}
 $('#mic').onclick=()=>{if(!DIC)return;if(listening){DIC.stop().catch(()=>{});return}DIC.start().catch(err=>{ist(err&&err.code==='not_granted'?'Микрофонға рұқсат жоқ — жазып жауап бер.':'Микрофон қосылмады.')})};
 
+/* ---------- career test (RIASEC) ---------- */
+const RT={R:'Практик',I:'Зерттеуші',A:'Шығармашыл',S:'Әлеуметтік',E:'Кәсіпкер',C:'Ұйымдастырушы'};
+const RD={R:'Қолмен, техникамен, нақты нәтижемен жұмыс істегенді ұнатасың.',I:'Талдау, зерттеу, «неге?» деген сұраққа жауап іздеу саған жақын.',A:'Ойлап табу, дизайн, әдемі нәрсе жасау — сенің күшің.',S:'Адамдарға көмектесу, түсіндіру, бірге жұмыс істеу саған ұнайды.',E:'Көшбасшылық, бастама көтеру, келіссөз — сенің стихияң.',C:'Тәртіп, нақтылық, жүйе мен сандар саған жайлы.'};
+const TQ=[
+ {q:'Бос уақытта не істеуді ұнатасың?',multi:2,o:[['Бірдеңе құрастыру, жөндеу','R'],['Кітап оқу, зерттеу','I'],['Сурет салу, дизайн','A'],['Достарға көмектесу','S'],['Іс-шара ұйымдастыру','E'],['Жоспар, кесте жасау','C']]},
+ {q:'Қай пәндер ұнайды?',multi:2,o:[['Физика, сызу','R'],['Математика, биология','I'],['Сурет, әдебиет, музыка','A'],['Тарих, тілдер, психология','S'],['Экономика, құқық','E'],['Информатика, есеп','C']]},
+ {q:'Қай тапсырма қызықтырақ?',o:[['Үйдің жобасын сызу','A'],['Деректерден заңдылық табу','I'],['Құрылыс алаңын басқару','R'],['Балаларды оқыту','S'],['Өз бизнесін ашу','E'],['Құжаттарды ретке келтіру','C']]},
+ {q:'Командада қандай рөлдесің?',o:[['Көшбасшы','E'],['Идея беруші','A'],['Қолмен орындаушы','R'],['Талдаушы','I'],['Ұйымдастырушы','C'],['Бәрін татуластырушы','S']]},
+ {q:'Саған не қуаныш береді?',o:[['Өз қолыңмен жасалған зат','R'],['Жаңа нәрсе ашу','I'],['Әдемі туынды','A'],['Біреуге көмектескенің','S'],['Жеңіс, табыс','E'],['Мінсіз тәртіп','C']]},
+ {q:'Қай жерде жұмыс істегің келеді?',o:[['Құрылыс алаңы, дала','R'],['Зертхана','I'],['Студия, шеберхана','A'],['Мектеп, аурухана','S'],['Кездесулер, іссапар','E'],['Кеңсе','C']]},
+ {q:'Адамдармен көп сөйлесу саған ұнай ма?',scale:['S','E']},
+ {q:'Сандармен, есеппен жұмыс ұнай ма?',scale:['I','C']},
+ {q:'Жаңа нәрсе ойлап табу ұнай ма?',scale:['A']},
+ {q:'Техникамен, құралдармен жұмыс ұнай ма?',scale:['R']}];
+const T={i:0,a:[],res:null};
+function tScores(){const s={R:0,I:0,A:0,S:0,E:0,C:0};
+  TQ.forEach((q,i)=>{const v=T.a[i];if(v==null)return;
+    if(q.scale)q.scale.forEach(k=>s[k]+=(v-1)*0.75);
+    else [].concat(v).forEach(j=>s[q.o[j][1]]+=q.multi?2:3)});
+  const mx=Math.max(1,...Object.values(s));const out={};Object.keys(s).forEach(k=>out[k]=Math.round(s[k]/mx*100));return out}
+function tDraw(){
+  const box=$('#tbody');
+  if(T.res){tResult();return}
+  const q=TQ[T.i],a=T.a[T.i];
+  $('#tprog').style.width=(T.i/TQ.length*100)+'%';$('#tcount').textContent=`${T.i+1} / ${TQ.length}`;
+  let body;
+  if(q.scale)body=`<div class="scale">${[1,2,3,4,5].map(n=>`<button class="opt sc" data-v="${n}" aria-pressed="${a===n}">${n}</button>`).join('')}</div><div class="scl"><span>Мүлдем жоқ</span><span>Өте ұнайды</span></div>`;
+  else body=`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-v="${j}" aria-pressed="${[].concat(a??[]).includes(j)}">${esc(o[0])}</button>`).join('')}</div>${q.multi?'<p class="hint" style="text-align:center">2 жауапқа дейін таңдауға болады</p>':''}`;
+  box.innerHTML=`<h2 class="tq">${esc(q.q)}</h2>${body}`;
+  $('#tback').disabled=T.i===0;
+  const ok=q.multi?[].concat(a??[]).length>0:a!=null;
+  $('#tnext').classList.toggle('hidden',!q.multi);$('#tnext').disabled=!ok;
+  $('#tnext').textContent=T.i===TQ.length-1?'Нәтиже':'Келесі';
+}
+$('#tbody')&&$('#tbody').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;const q=TQ[T.i],v=+b.dataset.v;
+  if(q.multi){let cur=[].concat(T.a[T.i]??[]);cur=cur.includes(v)?cur.filter(x=>x!==v):cur.concat(v).slice(-q.multi);T.a[T.i]=cur;tDraw()}
+  else{T.a[T.i]=v;tDraw();setTimeout(tNext,220)}
+});
+function tNext(){if(T.i<TQ.length-1){T.i++;tDraw()}else tFinish()}
+async function tFinish(){
+  const sc=tScores(),top=Object.keys(sc).sort((x,y)=>sc[y]-sc[x]).slice(0,3);
+  $('#tprog').style.width='100%';$('#tcount').textContent='AI талдап жатыр…';
+  $('#tbody').innerHTML='<div class="empty"><div class="spin"></div><p class="sub">AI саған сай мамандықтарды іздеп жатыр…</p></div>';
+  $('#tnext').classList.add('hidden');$('#tback').disabled=true;
+  const ans=TQ.map((q,i)=>`${q.q} — ${q.scale?T.a[i]+'/5':[].concat(T.a[i]).map(j=>q.o[j][0]).join(', ')}`).join('\n');
+  let careers=null,err='';
+  try{const r=await askJSON(`Сен Қазақстандағы студенттерге кәсіби бағдар беретін психологсың. Холланд RIASEC әдісін қолдан.
+Студенттің жауаптары:\n${ans}
+RIASEC балдары (0-100): ${Object.entries(sc).map(([k,v])=>RT[k]+' '+v).join(', ')}. Басым типтер: ${top.map(k=>RT[k]).join(', ')}.
+Мамандықтар тізімі (ТЕК осыдан таңда, атауын дәл көшір): ${ALLR.join('; ')}
+ТЕК қазақша, ТЕК JSON: {"summary":"студенттің типі туралы 1-2 сөйлем","careers":[{"role":"тізімнен дәл атау","fit":0-100,"why":"неге сай (1 сөйлем)","skills":["3 негізгі дағды"]}]} — дәл 3 мамандық, ең сайынан бастап.`,'quick');
+    careers=(Array.isArray(r.careers)?r.careers:[]).slice(0,3).map(c=>({role:String(c.role||''),fit:clamp(c.fit),why:String(c.why||''),skills:(Array.isArray(c.skills)?c.skills:[]).slice(0,4).map(String)})).filter(c=>c.role);
+    T.res={sc,top,summary:String(r.summary||''),careers,ai:true}}
+  catch(e){err=errMsg(e)}
+  if(!careers||!careers.length){
+    const MAP={R:['Инженер-құрылысшы (Инженер-строитель)','Прораб (Прораб)','Геодезист (Геодезист)'],I:['Деректер талдаушысы (Аналитик данных)','Инженер-жобалаушы (Инженер-проектировщик)','Эколог (Эколог)'],A:['Сәулетші (Архитектор)','Интерьер дизайнері (Дизайнер интерьера)','UX/UI дизайнер (UX/UI дизайнер)'],S:['Мұғалім (Учитель)','Психолог (Психолог)','HR-менеджер (HR-менеджер)'],E:['Жоба менеджері (Менеджер проектов)','Сату менеджері (Менеджер по продажам)','Маркетолог (Маркетолог)'],C:['Бухгалтер (Бухгалтер)','Сметашы инженер (Инженер-сметчик)','Логист (Логист)']};
+    careers=top.map((k,i)=>({role:MAP[k][0],fit:sc[k]-i*4,why:RD[k],skills:[]}));
+    T.res={sc,top,summary:top.slice(0,2).map(k=>RD[k]).join(' '),careers,ai:false,err}}
+  tResult();
+}
+function tResult(){
+  const R=T.res;$('#tprog').style.width='100%';$('#tcount').textContent='Нәтиже';$('#tnext').classList.add('hidden');$('#tback').disabled=true;
+  $('#tbody').innerHTML=`<div class="tres">
+    <div><div class="tbadge">Сенің типің</div><h2 style="font-size:26px;margin:6px 0">${R.top.slice(0,2).map(k=>RT[k]).join(' + ')}</h2><p style="margin:0 0 6px">${esc(R.summary)}</p>${R.ai?'':`<p class="hint">${esc(R.err||'')} Нәтиже жауаптар бойынша есептелді.</p>`}</div>
+    <div class="fig" style="min-height:260px"><svg id="triasec" role="img" aria-label="RIASEC диаграммасы"></svg></div></div>
+    <h2 style="margin-top:8px">Саған сай мамандықтар</h2>
+    <div class="jobs" style="margin-top:0">${R.careers.map(c=>`<div class="job"><span class="p">${c.fit}% сай</span><h3 style="margin:0;font-size:18px">${esc(short(c.role))}</h3><div class="hint" style="margin:0">${esc(c.why)}</div>${c.skills.length?`<div>${c.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}<div class="row"><button class="go" data-cv="${esc(c.role)}">Резюме тексеру</button><button data-jb="${esc(c.role)}">Вакансиялар</button></div></div>`).join('')}</div>
+    <div class="row" style="justify-content:center"><button id="tagain">Тестті қайта тапсыру</button></div>`;
+  tRadar();
+}
+let tro=null;
+function tRadar(){const s=$('#triasec');if(!s)return;const ks=['R','I','A','S','E','C'],sc=T.res.sc;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const cx=W/2,cy=H/2,rad=Math.min(W*(W<420?.2:.23),H*.34),ang=i=>-Math.PI/2+i*Math.PI/3,pt=(i,v)=>[cx+Math.cos(ang(i))*rad*v/100,cy+Math.sin(ang(i))*rad*v/100];let g='';
+    [33,66,100].forEach(v=>g+=`<polygon points="${ks.map((k,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="var(--ln)"/>`);
+    ks.forEach((k,i)=>{const[lx,ly]=pt(i,122),c=Math.cos(ang(i));g+=`<text x="${lx}" y="${ly}" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}" dominant-baseline="middle" font-size="13" font-weight="${T.res.top.includes(k)?700:400}" fill="${T.res.top.includes(k)?'var(--ac)':'var(--mut)'}">${RT[k]}</text>`});
+    g+=`<polygon points="${ks.map((k,i)=>pt(i,Math.max(sc[k],6)).join(',')).join(' ')}" fill="var(--ac)" fill-opacity=".28" stroke="var(--ac)" stroke-width="2.5"/>`;s.innerHTML=g};
+  if(tro)tro.disconnect();tro=new ResizeObserver(draw);tro.observe(s);draw()}
+function tReset(){T.i=0;T.a=[];T.res=null;tDraw()}
+$('#tback').onclick=()=>{if(T.i>0){T.i--;tDraw()}};
+$('#tnext').onclick=tNext;
+document.addEventListener('click',e=>{
+  if(e.target.id==='tagain')tReset();
+  const cv=e.target.closest('[data-cv]'),jb=e.target.closest('[data-jb]');
+  if(cv){$('#role').value=cv.dataset.cv;save();location.hash='cv'}
+  if(jb){$('#role').value=jb.dataset.jb;save();if(S.res&&S.res.role!==jb.dataset.jb){S.jobs=null}location.hash='jobs';setTimeout(()=>{if(!S.res||S.res.role!==jb.dataset.jb){S.jobs=[{q:hhq(jb.dataset.jb),kk:jb.dataset.jb,why:'Тест нәтижесі бойынша'}];renderJobs()}},50)}
+});
+tDraw();
+
 /* ---------- routing & events ---------- */
-const VIEWS=['cv','analysis','plan','interview','jobs'];
-const HERO={cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Саған сай вакансиялар','AI лауазым таңдайды, сілтеме hh.kz-ті ашады.']};
+const VIEWS=['test','cv','analysis','plan','interview','jobs'];
+const HERO={test:['Мамандық тесті','10 сұрақ — AI саған сай 3 мамандықты ұсынады.'],cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Саған сай вакансиялар','AI лауазым таңдайды, сілтеме hh.kz-ті ашады.']};
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#hero-t').textContent=HERO[v][0];$('#hero-p').textContent=HERO[v][1];$('#hero-f').classList.toggle('hidden',v!=='cv');window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#m-file').onclick=()=>{setMode('file');save()};$('#m-form').onclick=()=>{setMode('form');save()};

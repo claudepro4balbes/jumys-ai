@@ -8,7 +8,8 @@ const BUDGET_MS = 9000;
 
 async function callModel(model, key, prompt, timeoutMs) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-  const generationConfig = { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 4096 };
+  const isGemma = /^gemma/.test(model); // Gemma не поддерживает JSON-режим — сайт сам вырежет JSON из текста
+  const generationConfig = isGemma ? { temperature: 0.4, maxOutputTokens: 4096 } : { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 4096 };
   if (/2\.5/.test(model)) generationConfig.thinkingConfig = { thinkingBudget: 0 };
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -33,7 +34,7 @@ exports.handler = async (event) => {
   const prompt = String(body.prompt || '').slice(0, 20000);
   if (!prompt) return json(400, { error: 'Пустой запрос' });
 
-  const models = [...new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'].filter(Boolean))];
+  const models = [...new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemma-3-27b-it'].filter(Boolean))];
   const started = Date.now();
   let lastErr = 'Gemini недоступен', code = 'api_error', status = 502;
 

@@ -259,19 +259,23 @@ function aiNote(t){$('#ai-note').textContent=t}
 function parseJ(t){const s=String(t||'');const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('AI жауабын оқу мүмкін болмады');return JSON.parse(s.slice(a,b+1))}
 async function viaServer(p){
   let r;try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p})})}catch(e){throw{code:'network'}}
-  if(r.status===404||!(r.headers.get('content-type')||'').includes('json'))throw{code:'network'};
+  const isJson=(r.headers.get('content-type')||'').includes('json');
+  if(r.status===404||(!isJson&&r.status<500))throw{code:'network'};
+  if(!isJson)throw{code:'timeout'};
   let d={};try{d=await r.json()}catch(e){}
   if(!r.ok)throw{code:d.code||(r.status===429?'rate_limited':'api_error'),message:d.error||('Сервер '+r.status)};
   return parseJ(d.text)}
 async function viaClaude(p,tier){const o={modelTier:tier||'default'};if(typeof CL.json==='function'){try{return await CL.json(p,o)}catch(e){if(e&&e.code)throw e}}return parseJ((await CL(p,o)).text)}
 async function askJSON(p,tier){
   if(mode==='claude'&&CL)return viaClaude(p,tier);
-  if(mode!=='claude'){try{const r=await viaServer(p);mode='server';aiNote('AI: Google Gemini');return r}catch(e){if(e.code!=='network')throw e}}
+  if(mode!=='claude'){try{const r=await viaServer(p);mode='server';aiNote('AI: Google Gemini');return r}catch(e){
+    if(e.code==='rate_limited'||e.code==='timeout'){mode='server';await sleep(1500);return viaServer(p)}
+    if(e.code!=='network')throw e}}
   if(!CL)CL=await claudeCap('sample',6000);
   if(CL){mode='claude';aiNote('AI: Claude');return viaClaude(p,tier)}
   throw{code:'no_ai'};
 }
-const errMsg=e=>e&&e.code==='rate_limited'?'AI лимиті уақытша бітті. Бір минуттан соң қайтала немесе «Демо»-ны бас.':e&&(e.code==='no_ai'||e.code==='network')?'AI қосылмады. Сайтты Vercel сілтемесі арқылы аш. «Демо» жұмыс істейді.':e&&e.code==='not_granted'?'AI-ға рұқсат берілмеді.':'Қате: '+((e&&e.message)||e);
+const errMsg=e=>e&&e.code==='rate_limited'?'AI қазір бос емес (сұраныс көп). Бір минуттан соң қайтала немесе «Демо»-ны бас.':e&&e.code==='timeout'?'AI уақытында жауап бермеді. Тағы бір рет «Талдау»-ды бас.':e&&(e.code==='no_ai'||e.code==='network')?'AI қосылмады. Сайтты сілтеме арқылы аш. «Демо» жұмыс істейді.':e&&e.code==='not_granted'?'AI-ға рұқсат берілмеді.':'Қате: '+((e&&e.message)||e);
 
 function anPrompt(text,r,vac,isForm){return `Сен Қазақстандағы студенттерге көмектесетін тәжірибелі карьера кеңесшісісің. Жауапты ТЕК қазақ тілінде және ТЕК бір JSON нысаны түрінде қайтар.
 Мақсатты лауазым: ${r}

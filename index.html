@@ -159,12 +159,38 @@ h2.tq{text-align:center;font-size:clamp(22px,3vw,28px);margin:0 0 22px;text-wrap
 @media(max-width:700px){.tres{grid-template-columns:minmax(0,1fr)}.scale .opt{width:52px;height:52px}}
 .tbadge{display:inline-block;background:var(--grad);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px}
 .spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--pn2);border-top-color:var(--ac);margin:0 auto 12px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ptools{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.ptools label{margin-top:0}.ptools .status:empty{display:none}
+@media(max-width:600px){.ptools{grid-template-columns:1fr 1fr}.ptools button{grid-column:1/-1}}
+.goal{background:var(--acs);color:var(--ac);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin:6px 0}
+.wk.ok::before{background:var(--ok);border-color:var(--ok)}.wk.final::before{border-color:#f5a524;background:#fff3d6}
+.wk.final .t{color:#c27c00}
+.qbtn{min-height:36px;padding:0;margin-top:6px;font-size:15px}
+.quiz:not(:empty){background:var(--pn);border-radius:16px;padding:14px;margin-top:8px}
+.qq{margin-bottom:12px}.qo{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink);font-size:15px;margin:6px 0;cursor:pointer}.qo input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stats div{background:var(--pn);border-radius:14px;padding:12px}.stats b{display:block;font-size:22px}.stats small{color:var(--mut)}
+.spin.sm{width:16px;height:16px;border-width:3px;display:inline-block;margin:0 8px -3px 0;vertical-align:baseline}
+.flow{display:flex;align-items:stretch;gap:6px}
+.flow .fs{flex:1 1 0;background:var(--pn);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow .fs b{font-size:15px}.flow .fs span{font-size:13px;color:var(--mut)}
+.flow .fs.hl{background:var(--grad);color:#fff}.flow .fs.hl span{color:#ffffffd9}
+.flow>i{align-self:center;font-style:normal;color:var(--ac);font-weight:800;font-size:20px}
+@media(max-width:860px){.flow{flex-direction:column}.flow>i{transform:rotate(90deg);align-self:center}}
+ul.feat{margin:0;padding-left:20px}ul.feat li{margin:8px 0}
+.jhead{display:flex;gap:14px;align-items:center}.jic{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.jcard{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
+.jtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.jtop .ring{width:120px;height:120px}.jtop .ring b{font-size:34px}
+@media(max-width:600px){.jtop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+ul.tips{margin:14px 0 0;padding-left:20px}ul.tips li{margin:6px 0}
+.clbox{margin-top:18px;background:var(--pn);border-radius:18px;padding:16px}.clbox select{width:auto;background:var(--card)}
+.addp{min-height:34px;padding:0;justify-content:flex-start;font-size:14px}
+.toolbar h2{font-size:19px}#jst:empty,#jcst:empty{display:none}
 footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
 @media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:4px}.num{width:36px;height:36px;font-size:15px;border-radius:11px}.sk{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}.msg{max-width:90%}nav a span{display:none}nav a[aria-current] span{display:inline}.band{padding-bottom:96px}.hero p{font-size:16px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3df5"/><stop offset="1" stop-color="#16a6e0"/></linearGradient></defs>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
   <symbol id="i-plan" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
@@ -174,6 +200,7 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12l15-8-6 16-2-7z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 </svg>
@@ -292,10 +319,18 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
 
 <section id="v-jobs" class="view hidden">
   <div class="card">
+    <div class="jhead"><div class="jic"><svg class="i"><use href="#i-search"/></svg></div><div><h2 style="margin:0">Вакансияға сай келемін бе?</h2><p class="hint" style="margin:2px 0 0">hh.kz не enbek.kz-тен вакансия мәтінін көшіріп қой — AI резюмеңмен салыстырады.</p></div></div>
+    <textarea id="jvac" style="min-height:120px;margin-top:14px" placeholder="Вакансия мәтіні: талаптар, міндеттер…" aria-label="Вакансия мәтіні"></textarea>
+    <div class="row"><button class="go" id="jcheck"><svg class="i"><use href="#i-spark"/></svg>Сәйкестікті тексеру</button></div>
+    <div class="status" id="jcst"></div>
+    <div id="jres"></div>
+  </div>
+  <div class="card" style="margin-top:18px">
     <div class="toolbar">
+      <h2 style="margin:0;flex:1 1 200px">Саған сай лауазымдар</h2>
       <select id="jcity" aria-label="Қала"><option value="40">Бүкіл Қазақстан</option><option value="160">Алматы</option><option value="159">Астана</option></select>
       <label class="check"><input type="checkbox" id="jnoexp" checked>Тәжірибесіз</label>
-      <button class="go" id="jfind"><svg class="i"><use href="#i-search"/></svg>Вакансия табу</button>
+      <button id="jfind" aria-label="Жаңарту"><svg class="i"><use href="#i-search"/></svg>Жаңарту</button>
     </div>
     <div class="status" id="jst"></div>
   </div>
@@ -318,11 +353,11 @@ const DEMO={name:'Аружан Сейітова',score:58,match:54,summary:'Ре
  issues:[{before:'Әкімдікте практикадан өттім.',after:'Алматы қ. сәулет бөлімінде 2 ай практикадан өттім: 3 шағын аудан жобасының сызбаларын AutoCAD-та дайындадым.',why:'Нәтиже мен көлем санмен көрсетілмеген'},
   {before:'Дағдылар: AutoCAD, Microsoft Office',after:'Дағдылар: AutoCAD (сызба, layout), Excel (кестелер, графиктер), QGIS (бастапқы деңгей, оқып жүрмін)',why:'Дағдылардың деңгейі мен мазмұны жазылмаған'},
   {before:'«Мақсат» бөлімі жоқ',after:'Мақсат: қаланың тұрақты дамуына үлес қосатын Junior Urban Planner лауазымында GIS пен деректерді талдау дағдыларымды қолдану.',why:'HR алғашқы 10 секундта мақсатыңды көруі керек'}],
- plan:[{week:'1–2 апта',topic:'GIS негіздері',tasks:['QGIS бағдарламасын орнатып, интерфейсін үйрену','Өз ауданыңның картасын OpenStreetMap деректерімен жасау'],resource:'QGIS ресми оқу құралы (QGIS Training Manual)'},
-  {week:'3–4 апта',topic:'Кеңістіктік талдау',tasks:['Буфер, қабаттарды біріктіру, жылу картасы','Шағын жоба: мектептердің қолжетімділік картасы'],resource:'YouTube: QGIS кеңістіктік талдау сабақтары'},
-  {week:'5–6 апта',topic:'Деректер және Power BI',tasks:['Қала статистикасын Excel-де тазалау','Халық саны бойынша Power BI дашборды'],resource:'Microsoft Learn: Power BI тегін курсы'},
-  {week:'7 апта',topic:'Нормативтер',tasks:['ҚР құрылыс нормаларының қала құрылысы бөлімін оқу','Негізгі талаптардың конспектісін жасау'],resource:'ҚР нормативтік-техникалық құжаттар қоры'},
-  {week:'8 апта',topic:'Портфолио және CV',tasks:['GIS жобаларын портфолиоға қосу','CV-ді жаңартып, Jumys.AI-да қайта талдау'],resource:'Behance немесе жеке PDF портфолио'}],
+ plan:[{week:'1–2 апта',topic:'GIS негіздері',goal:'QGIS-те өз ауданыңның картасын жасай аласың',tasks:['QGIS бағдарламасын орнатып, интерфейсін үйрену','Өз ауданыңның картасын OpenStreetMap деректерімен жасау'],resource:'QGIS ресми оқу құралы (QGIS Training Manual)'},
+  {week:'3–4 апта',topic:'Кеңістіктік талдау',goal:'Қала нысандарының қолжетімділігін талдай аласың',tasks:['Буфер, қабаттарды біріктіру, жылу картасы','Шағын жоба: мектептердің қолжетімділік картасы'],resource:'YouTube: QGIS кеңістіктік талдау сабақтары'},
+  {week:'5–6 апта',topic:'Деректер және Power BI',goal:'Қала деректері бойынша Power BI дашборд жасай аласың',tasks:['Қала статистикасын Excel-де тазалау','Халық саны бойынша Power BI дашборды'],resource:'Microsoft Learn: Power BI тегін курсы'},
+  {week:'7 апта',topic:'Нормативтер',goal:'Жобада негізгі құрылыс нормаларына сілтеме бере аласың',tasks:['ҚР құрылыс нормаларының қала құрылысы бөлімін оқу','Негізгі талаптардың конспектісін жасау'],resource:'ҚР нормативтік-техникалық құжаттар қоры'},
+  {week:'8 апта',topic:'Портфолио және CV',goal:'Портфолиоға дайын GIS-жоба мен жаңартылған CV',tasks:['GIS жобаларын портфолиоға қосу','CV-ді жаңартып, Jumys.AI-да қайта талдау'],resource:'Behance немесе жеке PDF портфолио'}],
  cv:''};
 const SECT={
 'IT':['Бағдарламашы (Программист)','Frontend-әзірлеуші (Frontend-разработчик)','Backend-әзірлеуші (Backend-разработчик)','Fullstack-әзірлеуші (Fullstack-разработчик)','Мобильді қосымша әзірлеушісі (Мобильный разработчик)','Тестілеуші (QA-инженер)','Деректер талдаушысы (Аналитик данных)','Data Scientist (Data Scientist)','Машиналық оқыту инженері (ML-инженер)','Жүйелік әкімші (Системный администратор)','DevOps-инженер (DevOps-инженер)','Ақпараттық қауіпсіздік маманы (Специалист по информационной безопасности)','Бизнес-талдаушы (Бизнес-аналитик)','Жүйелік талдаушы (Системный аналитик)','UX/UI дизайнер (UX/UI дизайнер)','1С бағдарламашысы (Программист 1С)','Ойын әзірлеушісі (Разработчик игр)','Өнім менеджері (Product manager)','IT жоба менеджері (Project manager)','Техникалық қолдау маманы (Специалист технической поддержки)'],
@@ -344,8 +379,8 @@ const role=()=>$('#role').value.trim();
 const hhq=r=>{const m=String(r).match(/\(([^)]+)\)\s*$/);return m?m[1]:r};
 const short=r=>String(r).replace(/\s*\([^)]*\)\s*$/,'');
 
-function save(){try{const f={};FIELDS.forEach(id=>f[id]=$('#'+id).value);localStorage.setItem(KEY,JSON.stringify({f,mode:S.mode,res:S.res,demo:S.demo,done:S.done}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;Object.entries(d.f||{}).forEach(([k,v])=>{const el=$('#'+k);if(el&&v!=null)el.value=v});S.res=d.res||null;S.demo=!!d.demo;S.done=d.done||{};S.mode=d.mode||'file'}catch(e){}}
+function save(){try{const f={};FIELDS.forEach(id=>f[id]=$('#'+id).value);localStorage.setItem(KEY,JSON.stringify({f,mode:S.mode,res:S.res,demo:S.demo,done:S.done,quiz:S.quiz}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;Object.entries(d.f||{}).forEach(([k,v])=>{const el=$('#'+k);if(el&&v!=null)el.value=v});S.res=d.res||null;S.demo=!!d.demo;S.done=d.done||{};S.quiz=d.quiz||{};S.mode=d.mode||'file'}catch(e){}}
 function setMode(m){S.mode=m;$('#m-file').setAttribute('aria-pressed',m==='file');$('#m-form').setAttribute('aria-pressed',m==='form');$('#p-file').classList.toggle('hidden',m!=='file');$('#p-form').classList.toggle('hidden',m!=='form')}
 const st=t=>$('#st').textContent=t;
 function formText(){const g=id=>$('#'+id).value.trim();return `Аты-жөні: ${g('f-name')}\nБілімі: ${g('f-edu')}\nДағдылары: ${g('f-skills')}\nТәжірибесі: ${g('f-exp')}\nЖетістіктері: ${g('f-ach')}\nТілдер: ${g('f-lang')}`}
@@ -382,11 +417,12 @@ async function viaServer(p){
   if(!isJson)throw{code:'timeout'};
   let d={};try{d=await r.json()}catch(e){}
   if(!r.ok)throw{code:d.code||(r.status===429?'rate_limited':'api_error'),message:d.error||('Сервер '+r.status)};
+  if(d.model)aiNote('AI: '+(/^groq/.test(d.model)?'Groq':'Google Gemini'));
   return parseJ(d.text)}
 async function viaClaude(p,tier){const o={modelTier:tier||'default'};if(typeof CL.json==='function'){try{return await CL.json(p,o)}catch(e){if(e&&e.code)throw e}}return parseJ((await CL(p,o)).text)}
 async function askJSON(p,tier){
   if(mode==='claude'&&CL)return viaClaude(p,tier);
-  if(mode!=='claude'){try{const r=await viaServer(p);mode='server';aiNote('AI: Google Gemini');return r}catch(e){
+  if(mode!=='claude'){try{const r=await viaServer(p);mode='server';return r}catch(e){
     if(e.code==='rate_limited'||e.code==='timeout'||e instanceof SyntaxError||(e&&/JSON/.test(e.message||''))){mode='server';await sleep(1500);return viaServer(p)}
     if(e.code!=='network')throw e}}
   if(!CL)CL=await claudeCap('sample',6000);
@@ -404,25 +440,25 @@ JSON схемасы:
 "strengths":["3-4 қысқа күшті жақ"],
 "skills":[{"name":"қысқа дағды атауы","have":0-100,"need":0-100}] (лауазымға ең маңызды 6-8 дағды),
 "issues":[{"before":"CV-дегі әлсіз жол немесе жоқ бөлім","after":"түзетілген нұсқа","why":"қысқа себеп"}] (3-4),
-"plan":[{"week":"мыс. 1–2 апта","topic":"тақырып","tasks":["2 нақты тапсырма"],"resource":"ресурс атауы"}] (4-5 кезең),
+"plan":[{"week":"мыс. 1–2 апта","topic":"тақырып","goal":"кезеңнен кейін не істей алады (1 сөйлем)","tasks":["2 нақты тапсырма"],"resource":"ресурс атауы"}] (5 кезең, соңғысы — портфолиоға арналған қорытынды жоба),
 "cv":"${isForm?'сауалнама негізінде толық кәсіби резюме мәтіні':''}"}
 Ережелер: деректерді ойдан шығарма; резюмеде жоқ дағдыға төмен "have" қой; сілтеме ойдан шығарма; мәтіндерді қысқа жаз.`}
 function norm(r){const a=x=>Array.isArray(x)?x:[];return{name:String(r.name||''),score:clamp(r.score),match:clamp(r.match),summary:String(r.summary||''),strengths:a(r.strengths).map(String),
  skills:a(r.skills).slice(0,9).map(s=>({name:String(s.name||''),have:clamp(s.have),need:clamp(s.need)})),
  issues:a(r.issues).map(i=>({before:String(i.before||''),after:String(i.after||''),why:String(i.why||'')})),
- plan:a(r.plan).map(p=>({week:String(p.week||''),topic:String(p.topic||''),tasks:a(p.tasks).map(String),resource:String(p.resource||'')})),cv:String(r.cv||'')}}
+ plan:normPlan(r.plan),cv:String(r.cv||'')}}
 
 async function analyze(){
   const isForm=S.mode==='form',text=isForm?formText():$('#cvtext').value.trim(),r=role(),vac=$('#vac').value.trim();
   if(!r){st('Мамандықты таңда.');$('#role').focus();return}
   if((isForm?$('#f-skills').value+$('#f-exp').value+$('#f-edu').value:text).trim().length<15){st(isForm?'Сауалнаманы толтыр.':'Резюмені жүкте немесе мәтінін қой.');return}
-  const b=$('#run');b.disabled=true;st('AI талдап жатыр… 10–30 сек');
-  try{S.res=norm(await askJSON(anPrompt(text,r,vac,isForm),'default'));S.res.role=r;S.demo=false;S.done={};S.jobs=null;save();render();st('');location.hash='analysis'}
-  catch(e){st(errMsg(e))}finally{b.disabled=false}
+  const b=$('#run');b.disabled=true;b.innerHTML='<span class="spin sm" style="border-color:#ffffff55;border-top-color:#fff"></span>AI талдап жатыр…';st('Әдетте 5–20 секунд алады.');
+  try{S.res=norm(await askJSON(anPrompt(text,r,vac,isForm),'default'));S.res.role=r;S.demo=false;S.done={};S.quiz={};S.jobs=null;save();render();st('');location.hash='analysis'}
+  catch(e){st(errMsg(e))}finally{b.disabled=false;b.innerHTML='<svg class="i"><use href="#i-spark"/></svg>AI талдау'}
 }
 
 /* ---------- render ---------- */
-function ring(v,lbl,light){const c=2*Math.PI*62,tr=light?'var(--pn2)':'#ffffff38',fg=light?'url(#rg)':'#fff';return `<div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3df5"/><stop offset="1" stop-color="#16a6e0"/></linearGradient></defs><circle cx="75" cy="75" r="62" fill="none" stroke="${tr}" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}"/></svg><div><b>${v}</b><small>${lbl}</small></div></div>`}
+function ring(v,lbl,light){const c=2*Math.PI*62,tr=light?'var(--pn2)':'#ffffff38',fg=light?'url(#rgG)':'#fff';return `<div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="${tr}" stroke-width="14"/>${v>0?`<circle cx="75" cy="75" r="62" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}"/>`:''}</svg><div><b>${v}</b><small>${lbl}</small></div></div>`}
 function render(){
   const R=S.res;
   if(!R){const e=w=>`<div class="card empty"><h1 class="pg">${w}</h1><p class="sub">Алдымен резюмені талда немесе демо мысалды көр.</p><a class="btn go" href="#cv">Резюмеге өту</a></div>`;$('#an').innerHTML=e('Талдау әзірге жоқ');$('#pl').innerHTML=e('Жоспар әзірге жоқ');return}
@@ -451,13 +487,58 @@ function render(){
   ${R.cv?`<div class="card" style="margin-top:18px"><h2>AI жасаған резюме</h2><pre class="cv">${esc(R.cv)}</pre><div class="row"><button id="cpy">Көшіру</button><button id="dl">Жүктеу (.txt)</button><span class="status" id="cst" style="margin:0"></span></div></div>`:''}`;
   drawRadar();renderPlan();
 }
+function planPrompt(R,dur,hrs){const n={'1 ай':4,'2 ай':5,'3 ай':6,'6 ай':8}[dur]||5;return `Сен студенттерге жеке оқу жоспарын құратын тәжірибелі тәлімгерсің. Жауапты ТЕК қазақ тілінде және ТЕК JSON түрінде қайтар.
+Мақсатты лауазым: ${R.role}
+Студенттің дағдылары (қазіргі деңгей / қажетті деңгей, 0-100): ${R.skills.map(s=>s.name+' '+s.have+'/'+s.need).join(', ')}
+Жалпы мерзім: ${dur}. Күніне оқуға уақыт: ${hrs}.
+JSON: {"plan":[{"week":"мыс. 1–2 апта","topic":"тақырып","goal":"осы кезеңнен кейін студент нақты не істей алады (1 сөйлем)","tasks":["2-3 нақты, күнделікті уақытқа сай тапсырма"],"resource":"ресурс атауы (Coursera, Stepik, Microsoft Learn, ресми құжаттама, YouTube)"}]}
+Ережелер: дәл ${n} кезең; апталарды мерзімге сай бөл; алшақтығы үлкен дағдыларға басымдық бер; соңғы кезең — портфолиоға қоятын «Қорытынды жоба»; сілтеме ойдан шығарма.`}
+function normPlan(arr){return (Array.isArray(arr)?arr:[]).map(p=>({week:String(p.week||''),topic:String(p.topic||''),goal:String(p.goal||''),tasks:(Array.isArray(p.tasks)?p.tasks:[]).map(String),resource:String(p.resource||'')}))}
+async function rebuildPlan(){
+  const R=S.res;if(!R)return;const dur=$('#pdur').value,hrs=$('#phrs').value,b=$('#prebuild'),st2=$('#pst');
+  b.disabled=true;b.innerHTML='<span class="spin sm"></span>AI жоспар құруда…';st2.textContent='';
+  try{const r=await askJSON(planPrompt(R,dur,hrs),'default');const pl=normPlan(r.plan);if(!pl.length)throw new Error('Бос жоспар');
+    R.plan=pl;R.pdur=dur;R.phrs=hrs;S.done={};S.quiz={};S.qopen=null;save();renderPlan()}
+  catch(e){st2.textContent=errMsg(e);b.disabled=false;b.textContent='Жоспарды қайта құру'}
+}
+async function openQuiz(i){
+  const R=S.res,p=R.plan[i],box=$('#qz'+i);if(!box)return;
+  box.innerHTML='<div class="hint"><span class="spin sm"></span>AI сұрақтар дайындап жатыр…</div>';
+  try{const r=await askJSON(`Сен мұғалімсің. «${p.topic}» тақырыбы бойынша (${R.role} лауазымына дайындалып жүрген студент үшін) білімді тексеретін 3 тест сұрағын құрастыр. Әр сұрақта 4 жауап, біреуі ғана дұрыс. ТЕК қазақша, ТЕК JSON: {"questions":[{"q":"сұрақ","options":["","","",""],"answer":0,"explain":"неге дұрыс (1 сөйлем)"}]}`,'quick');
+    const qs=(Array.isArray(r.questions)?r.questions:[]).slice(0,3).map(q=>({q:String(q.q||''),o:(Array.isArray(q.options)?q.options:[]).slice(0,4).map(String),a:Math.max(0,Math.min(3,parseInt(q.answer)||0)),x:String(q.explain||'')})).filter(q=>q.q&&q.o.length>=2);
+    if(!qs.length)throw new Error('Сұрақ жоқ');
+    box._qs=qs;box._ans={};
+    box.innerHTML=qs.map((q,k)=>`<div class="qq"><b>${k+1}. ${esc(q.q)}</b>${q.o.map((o,m)=>`<label class="qo"><input type="radio" name="q${i}-${k}" value="${m}">${esc(o)}</label>`).join('')}<div class="hint qx" id="qx${i}-${k}"></div></div>`).join('')+`<button class="go" data-qcheck="${i}">Тексеру</button>`;
+  }catch(e){box.innerHTML=`<div class="hint">${esc(errMsg(e))}</div>`}
+}
+function checkQuiz(i){
+  const box=$('#qz'+i),qs=box&&box._qs;if(!qs)return;let ok=0;
+  qs.forEach((q,k)=>{const sel=box.querySelector(`input[name="q${i}-${k}"]:checked`),v=sel?+sel.value:-1,good=v===q.a;if(good)ok++;
+    const x=$(`#qx${i}-${k}`);x.innerHTML=(good?'<span style="color:var(--ok)">✓ Дұрыс.</span> ':`<span style="color:var(--bad)">✗ Дұрыс жауап: ${esc(q.o[q.a])}.</span> `)+esc(q.x)});
+  const pass=ok>=2;S.quiz=S.quiz||{};if(pass)S.quiz[i]=true;save();
+  const r=document.createElement('div');r.className='status';r.innerHTML=pass?`<b style="color:var(--ok)">${ok}/3 — кезең меңгерілді! 🏅</b>`:`<b>${ok}/3</b> — тақырыпты қайталап, тағы тексеріп көр.`;
+  box.querySelector('[data-qcheck]').replaceWith(r);
+  setTimeout(()=>renderPlanSide(),10);
+}
+function planStats(){const R=S.res;const tot=R.plan.reduce((n,p)=>n+p.tasks.length,0),dn=Object.keys(S.done).filter(k=>S.done[k]).length,pc=tot?Math.round(dn/tot*100):0,qp=Object.keys(S.quiz||{}).filter(k=>S.quiz[k]).length;return{tot,dn,pc,qp}}
+function renderPlanSide(){const R=S.res;if(!R||!$('#pside'))return;const s=planStats();
+  $('#pside').innerHTML=`<h2>Прогресс</h2><div style="display:grid;place-items:center">${ring(s.pc,'%',true)}</div>
+   <div class="stats"><div><b>${s.dn}/${s.tot}</b><small>тапсырма</small></div><div><b>${s.qp}/${R.plan.length}</b><small>кезең меңгерілді</small></div></div>
+   ${s.pc===100?'<p class="status" style="color:var(--ok)"><b>Жоспар толық орындалды! Енді CV-ді жаңартып, қайта талда.</b></p>':''}`}
 function renderPlan(){
-  const R=S.res;if(!R)return;const tot=R.plan.reduce((n,p)=>n+p.tasks.length,0),dn=Object.values(S.done).filter(Boolean).length,pc=tot?Math.round(dn/tot*100):0;
-  $('#pl').innerHTML=`<div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  const R=S.res;if(!R)return;S.quiz=S.quiz||{};const last=R.plan.length-1;
+  const opt=(id,vals,cur)=>`<select id="${id}">${vals.map(v=>`<option${v===cur?' selected':''}>${v}</option>`).join('')}</select>`;
+  $('#pl').innerHTML=`<div class="card ptools">
+     <div><label for="pdur">Мерзім</label>${opt('pdur',['1 ай','2 ай','3 ай','6 ай'],R.pdur||'2 ай')}</div>
+     <div><label for="phrs">Күніне</label>${opt('phrs',['30 минут','1 сағат','2 сағат'],R.phrs||'1 сағат')}</div>
+     <button class="go" id="prebuild">Жоспарды қайта құру</button>
+     <div class="status" id="pst" style="grid-column:1/-1;margin:0"></div></div>
+   <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:18px">
    <div class="card">${S.demo?'<span class="demo">Демо</span>':''}<h2>${esc(short(R.role||''))}</h2>
-    <div class="tl">${R.plan.map((p,i)=>`<div class="wk"><div class="t">${esc(p.week)}</div><h3>${esc(p.topic)}</h3><ul>${p.tasks.map((t,j)=>`<li><label><input type="checkbox" data-k="${i}-${j}" ${S.done[i+'-'+j]?'checked':''}>${esc(t)}</label></li>`).join('')}</ul><div class="hint" style="margin:0">Ресурс: ${esc(p.resource)}</div></div>`).join('')}</div></div>
-   <div class="card" style="text-align:center"><h2>Прогресс</h2><div style="display:grid;place-items:center">${ring(pc,'%',true)}</div><p class="sub" style="margin:12px 0 0">${dn} / ${tot} тапсырма орындалды</p></div>
+    <div class="tl">${R.plan.map((p,i)=>{const done=S.quiz[i];return `<div class="wk${done?' ok':''}${i===last?' final':''}"><div class="t">${esc(p.week)}${i===last?' · Қорытынды жоба':''}${done?' · ✓ меңгерілді':''}</div><h3>${esc(p.topic)}</h3>${p.goal?`<div class="goal">🎯 ${esc(p.goal)}</div>`:''}<ul>${p.tasks.map((t,j)=>`<li><label><input type="checkbox" data-k="${i}-${j}" ${S.done[i+'-'+j]?'checked':''}>${esc(t)}</label></li>`).join('')}</ul><div class="hint" style="margin:0">Ресурс: ${esc(p.resource)}</div>${i===last?'':`<button class="ghost qbtn" data-quiz="${i}">${done?'Қайта тексеру':'Білімді тексеру →'}</button><div class="quiz" id="qz${i}"></div>`}</div>`}).join('')}</div></div>
+   <div class="card" id="pside" style="text-align:center"></div>
   </div>`;
+  renderPlanSide();
 }
 let ro=null;
 function drawRadar(){
@@ -512,20 +593,82 @@ async function ifin(){
 
 /* ---------- jobs ---------- */
 function jobLinks(q){const e=encodeURIComponent(q),a=$('#jcity').value,ne=$('#jnoexp').checked,city=a==='160'?'Almaty':a==='159'?'Astana':'Kazakhstan';
-  return{hh:`https://hh.kz/search/vacancy?text=${e}&area=${a}${ne?'&experience=noExperience':''}`,li:`https://www.linkedin.com/jobs/search/?keywords=${e}&location=${encodeURIComponent(city)}${ne?'&f_E=1%2C2':''}`}}
-function renderJobs(){$('#jlist').innerHTML=(S.jobs||[]).map(j=>{const l=jobLinks(j.q);return `<div class="job">${j.fit?`<span class="p">${j.fit}% сәйкес</span>`:''}<h3 style="margin:0;font-size:18px">${esc(short(j.kk||j.q))}</h3>${j.why?`<div class="hint" style="margin:0">${esc(j.why)}</div>`:''}<div class="row"><a class="btn go" href="${esc(l.hh)}" target="_blank" rel="noopener">hh.kz</a><a class="btn" href="${esc(l.li)}" target="_blank" rel="noopener">LinkedIn</a></div></div>`}).join('')}
+  return{hh:`https://hh.kz/search/vacancy?text=${e}&area=${a}${ne?'&experience=noExperience':''}`,li:`https://www.linkedin.com/jobs/search/?keywords=${e}&location=${encodeURIComponent(city)}${ne?'&f_E=1%2C2':''}`,en:'https://www.enbek.kz'}}
+function renderJobs(){
+  if(!S.jobs||!S.jobs.length){$('#jlist').innerHTML=`<div class="card empty" style="grid-column:1/-1"><h2>Ұсыныстар әзірге жоқ</h2><p class="sub">Алдымен мамандық тестін тапсыр немесе резюмені талда — сонда лауазымдар осында өздігінен шығады.</p><div class="row" style="justify-content:center"><a class="btn go" href="#test">Тест тапсыру</a><a class="btn" href="#cv">Резюме талдау</a></div></div>`;return}
+  $('#jlist').innerHTML=S.jobs.map((j,n)=>{const l=jobLinks(j.q),sk=j.skills||[];return `<div class="job">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">${j.fit?`<span class="p">${j.fit}% сәйкес</span>`:'<span></span>'}</div>
+    <h3 style="margin:0;font-size:18px">${esc(short(j.kk||j.q))}</h3>
+    ${j.about?`<div style="font-size:14px">${esc(j.about)}</div>`:''}
+    ${j.why?`<div class="hint" style="margin:0">${esc(j.why)}</div>`:''}
+    ${sk.length?`<div>${sk.map(s=>`<span class="chip ${s.has?'have':'miss'}">${s.has?'✓ ':''}${esc(s.name)}</span>`).join('')}</div>`:''}
+    ${sk.some(s=>!s.has)&&S.res?`<button class="ghost addp" data-addp="${n}">+ Жетіспейтін дағдыларды жоспарға қосу</button>`:''}
+    <div class="row"><a class="btn go" href="${esc(l.hh)}" target="_blank" rel="noopener">hh.kz</a><a class="btn" href="${esc(l.li)}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${esc(l.en)}" target="_blank" rel="noopener">Enbek.kz</a></div></div>`}).join('')}
+function baseJobs(){
+  if(T.res&&T.res.careers&&T.res.careers.length)return T.res.careers.map(c=>({q:hhq(c.role),kk:c.role,why:c.why,fit:c.fit,skills:(c.skills||[]).map(s=>({name:s,has:false}))}));
+  const r=(S.res&&S.res.role)||role();if(!r)return [];
+  return [{q:hhq(r),kk:r,why:'Таңдаған мамандығың',fit:S.res?S.res.match:0},{q:hhq(r)+' стажер',kk:short(r)+' — стажировка',why:'Тәжірибе жинауға'}];
+}
 async function jfind(){
-  const r=(S.res&&S.res.role)||role();if(!r){$('#jst').textContent='Алдымен мамандықты таңда.';return}
-  const base=[{q:hhq(r),kk:r,why:'Таңдаған мамандығың',fit:S.res?S.res.match:0},{q:hhq(r)+' стажер',kk:short(r)+' — стажировка',why:'Тәжірибе жинауға'}];
-  if(!S.res){S.jobs=base;renderJobs();$('#jst').textContent='Дәлірек ұсыныс үшін алдымен талдау жаса.';return}
-  const b=$('#jfind');b.disabled=true;$('#jst').textContent='AI таңдап жатыр…';
-  try{const o=await askJSON(`Сен Қазақстан еңбек нарығын білетін карьера кеңесшісісің. Мақсатты лауазым: ${r}. Дағдылар (бар/қажет): ${S.res.skills.map(s=>s.name+' '+s.have+'/'+s.need).join(', ')}.
-Студент ҚАЗІР өтініш бере алатын 5 лауазым: мақсаттысы, жақындары және стажировка. Іздеу сөзін hh.kz-тегідей орысша немесе ағылшынша жаз.
-ТЕК JSON: {"roles":[{"q":"іздеу сөзі","kk":"қазақша атауы","why":"неге сай (қысқа)","fit":0-100}]}`,'quick');
-    const L=(Array.isArray(o.roles)?o.roles:[]).slice(0,6).map(x=>({q:String(x.q||'').slice(0,80),kk:String(x.kk||''),why:String(x.why||''),fit:clamp(x.fit)})).filter(x=>x.q);
-    S.jobs=L.length?L:base;$('#jst').textContent=''}
-  catch(e){S.jobs=base;$('#jst').textContent=errMsg(e)}
+  const r=(S.res&&S.res.role)||role();
+  if(!S.res){S.jobs=baseJobs();renderJobs();$('#jst').textContent=S.jobs.length?(T.res?'Тест нәтижесі бойынша. Дәлірек ұсыныс үшін резюмені талда.':'Дәлірек ұсыныс үшін резюмені талда.'):'';return}
+  const b=$('#jfind');b.disabled=true;$('#jst').innerHTML='<span class="spin sm"></span>AI саған сай лауазымдарды таңдап жатыр…';
+  try{const o=await askJSON(`Сен Қазақстан еңбек нарығын білетін карьера кеңесшісісің. Мақсатты лауазым: ${r}. Студенттің дағдылары (бар/қажет, 0-100): ${S.res.skills.map(s=>s.name+' '+s.have+'/'+s.need).join(', ')}.${T.res?' Тест бойынша типі: '+T.res.top.map(k=>RT[k]).join(', ')+'.':''}
+Студент ҚАЗІР өтініш бере алатын 5 лауазым ұсын: мақсаттысы, жақындары және стажировка. Іздеу сөзін hh.kz-тегідей орысша не ағылшынша жаз.
+Әр лауазымға 3-4 негізгі дағды жаз және студентте бар-жоғын белгіле (have > 50 болса — бар).
+ТЕК қазақша, ТЕК JSON: {"roles":[{"q":"іздеу сөзі","kk":"қазақша атауы","about":"бұл маман не істейді (1 сөйлем)","why":"неге сай (қысқа)","fit":0-100,"skills":[{"name":"дағды","has":true}]}]}`,'quick');
+    const L=(Array.isArray(o.roles)?o.roles:[]).slice(0,6).map(x=>({q:String(x.q||'').slice(0,80),kk:String(x.kk||''),about:String(x.about||''),why:String(x.why||''),fit:clamp(x.fit),skills:(Array.isArray(x.skills)?x.skills:[]).slice(0,5).map(s=>({name:String((s&&s.name)||s||''),has:!!(s&&s.has)})).filter(s=>s.name)})).filter(x=>x.q);
+    S.jobs=L.length?L:baseJobs();S.jobsFor=r;$('#jst').textContent=''}
+  catch(e){S.jobs=baseJobs();$('#jst').textContent=errMsg(e)}
   renderJobs();b.disabled=false
+}
+function addToPlan(n){
+  const j=S.jobs[n];if(!j||!S.res)return;const miss=(j.skills||[]).filter(s=>!s.has).map(s=>s.name);if(!miss.length)return;
+  const have=new Set(S.res.plan.map(p=>p.topic));const add=miss.filter(m=>!have.has(m)).map(m=>({week:'Қосымша',topic:m,goal:`«${m}» бойынша негізгі білім мен шағын практикалық жұмыс`,tasks:[`«${m}» бойынша тегін курс не бейне сабақ тауып, оқу`,`«${m}» бойынша шағын тапсырма орындау`],resource:'Coursera, Stepik не YouTube'}));
+  if(add.length){const at=Math.max(0,S.res.plan.length-1);S.res.plan.splice(at,0,...add);save();renderPlan()}
+  const btn=document.querySelector(`[data-addp="${n}"]`);if(btn){btn.textContent=add.length?`✓ ${add.length} дағды жоспарға қосылды`:'✓ Бұл дағдылар жоспарда бар';btn.disabled=true}
+}
+function studentText(){const t=S.mode==='form'?formText():$('#cvtext').value.trim();let s=t.length>20?'Резюме:\n"""'+t.slice(0,6000)+'"""':'';
+  if(S.res)s+=`\nAI талдауы: мақсатты лауазым ${S.res.role}; дағдылар (бар/қажет): ${S.res.skills.map(x=>x.name+' '+x.have+'/'+x.need).join(', ')}; күшті жақтары: ${S.res.strengths.join('; ')}.`;return s.trim()}
+async function jcheck(){
+  const vac=$('#jvac').value.trim(),me=studentText(),st2=$('#jcst');
+  if(vac.length<40){st2.textContent='Вакансия мәтінін толығырақ қой (талаптарымен бірге).';return}
+  if(!me){st2.innerHTML='Алдымен <a href="#cv" style="color:var(--ac)">Резюме</a> бетінде резюмеңді енгіз немесе талда.';return}
+  const b=$('#jcheck');b.disabled=true;b.innerHTML='<span class="spin sm" style="border-color:#ffffff55;border-top-color:#fff"></span>AI салыстырып жатыр…';st2.textContent='';
+  try{const r=await askJSON(`Сен тәжірибелі HR-маман әрі карьера кеңесшісісің. Студентті нақты вакансиямен салыстыр. Деректерді ойдан шығарма.
+${me}
+Вакансия мәтіні:\n"""${vac.slice(0,6000)}"""
+ТЕК қазақша, ТЕК JSON: {"title":"вакансия атауы","company":"компания (болса, әйтпесе бос)","fit":0-100,"verdict":"1-2 сөйлем қорытынды","have":["студентте бар талаптар (3-5)"],"missing":["жетіспейтін талаптар (3-5)"],"keywords":["резюмеге қосу керек сөздер (3-6)"],"tips":["өтініш беру бойынша 2 қысқа кеңес"]}`,'default');
+    const A=x=>(Array.isArray(x)?x:[]).map(String).filter(Boolean);
+    S.jc={title:String(r.title||'Вакансия'),company:String(r.company||''),fit:clamp(r.fit),verdict:String(r.verdict||''),have:A(r.have),missing:A(r.missing),keywords:A(r.keywords),tips:A(r.tips)};
+    renderCheck()}
+  catch(e){st2.textContent=errMsg(e)}
+  finally{b.disabled=false;b.innerHTML='<svg class="i"><use href="#i-spark"/></svg>Сәйкестікті тексеру'}
+}
+function renderCheck(){const c=S.jc;if(!c){$('#jres').innerHTML='';return}
+  $('#jres').innerHTML=`<div class="jcard">
+   <div class="jtop">${ring(c.fit,'сәйкестік',true)}<div><h3 style="font-size:20px;margin:0">${esc(c.title)}</h3>${c.company?`<div class="hint" style="margin:2px 0 0">${esc(c.company)}</div>`:''}<p style="margin:10px 0 0">${esc(c.verdict)}</p></div></div>
+   <div class="grid" style="margin-top:14px">
+    <div><h3>Сенде бар</h3><div>${c.have.map(x=>`<span class="chip have">✓ ${esc(x)}</span>`).join('')||'<span class="hint">—</span>'}</div></div>
+    <div><h3>Жетіспейді</h3><div>${c.missing.map(x=>`<span class="chip miss">${esc(x)}</span>`).join('')||'<span class="hint">—</span>'}</div></div>
+   </div>
+   ${c.keywords.length?`<h3 style="margin-top:14px">Резюмеге қос</h3><div>${c.keywords.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
+   ${c.tips.length?`<ul class="tips">${c.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   <div class="clbox">
+    <div class="toolbar"><h3 style="margin:0;flex:1 1 180px">Ілеспе хат</h3><select id="cllang" aria-label="Хат тілі"><option>Орысша</option><option>Қазақша</option><option>English</option></select><button class="go" id="jcover">Хат жазу</button></div>
+    <div id="clout"></div>
+   </div></div>`}
+async function jcover(){
+  const c=S.jc,vac=$('#jvac').value.trim();if(!c)return;const lang=$('#cllang').value,b=$('#jcover'),out=$('#clout');
+  b.disabled=true;b.innerHTML='<span class="spin sm" style="border-color:#ffffff55;border-top-color:#fff"></span>Жазып жатыр…';
+  const nm=(S.res&&S.res.name)||$('#f-name').value.trim();
+  try{const r=await askJSON(`Сен кәсіби ілеспе хат жазатын маман. Студенттің атынан «${c.title}» вакансиясына қысқа (120-170 сөз), шынайы әрі нақты ілеспе хат жаз. Тілі: ${lang}. Студенттің нақты дағдылары мен тәжірибесін қолдан, ойдан шығарма. Жетіспейтін дағдыларды үйреніп жатқанын айт. Соңында${nm?' «'+nm+'» деп қол қой':' аты-жөніне орын қалдыр'}.
+${studentText()}
+Вакансия:\n"""${vac.slice(0,4000)}"""
+ТЕК JSON: {"letter":"хат мәтіні"}`,'default');
+    S.jc.letter=String(r.letter||'');out.innerHTML=`<pre class="cv" style="margin-top:12px">${esc(S.jc.letter)}</pre><div class="row"><button id="clcopy">Көшіру</button><button id="cldl">Жүктеу (.txt)</button><span class="status" id="clst" style="margin:0"></span></div>`}
+  catch(e){out.innerHTML=`<div class="status">${esc(errMsg(e))}</div>`}
+  finally{b.disabled=false;b.textContent='Хат жазу'}
 }
 
 /* ---------- download / dictation ---------- */
@@ -638,29 +781,34 @@ tDraw();
 
 /* ---------- routing & events ---------- */
 const VIEWS=['test','cv','analysis','plan','interview','jobs'];
-const HERO={test:['Мамандық тесті','300 сұрақтың ішінен 10-ы — әр жолы басқа сұрақтар. AI саған сай 3 мамандықты ұсынады.'],cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Саған сай вакансиялар','AI лауазым таңдайды, сілтеме hh.kz-ті ашады.']};
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#hero-t').textContent=HERO[v][0];$('#hero-p').textContent=HERO[v][1];$('#hero-f').classList.toggle('hidden',v!=='cv');window.scrollTo(0,0)}
+const HERO={test:['Мамандық тесті','300 сұрақтың ішінен 10-ы — әр жолы басқа сұрақтар. AI саған сай 3 мамандықты ұсынады.'],cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Вакансиялар','Вакансияны тексер, хат жаз, саған сай лауазымдарды көр.']};
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#hero-t').textContent=HERO[v][0];$('#hero-p').textContent=HERO[v][1];$('#hero-f').classList.toggle('hidden',v!=='cv');if(v==='jobs'){const r=(S.res&&S.res.role)||'';if(!S.jobs||(S.res&&S.jobsFor!==r))jfind();else renderJobs()}window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#m-file').onclick=()=>{setMode('file');save()};$('#m-form').onclick=()=>{setMode('form');save()};
 FIELDS.forEach(id=>$('#'+id).addEventListener('input',save));
 $('#file').onchange=e=>onFile(e.target.files[0]);
 const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
 $('#run').onclick=analyze;
-$('#demo').onclick=()=>{S.res=JSON.parse(JSON.stringify(DEMO));S.res.role='Қала құрылысшы (Градостроитель)';S.demo=true;S.done={};S.jobs=null;save();render();location.hash='analysis'};
-document.addEventListener('change',e=>{if(e.target.matches('[data-k]')){S.done[e.target.dataset.k]=e.target.checked;save();renderPlan()}});
+$('#demo').onclick=()=>{S.res=JSON.parse(JSON.stringify(DEMO));S.res.role='Қала құрылысшы (Градостроитель)';S.demo=true;S.done={};S.quiz={};S.jobs=null;save();render();location.hash='analysis'};
+document.addEventListener('change',e=>{if(e.target.matches('[data-k]')){S.done[e.target.dataset.k]=e.target.checked;save();renderPlanSide()}});
+document.addEventListener('click',e=>{const q=e.target.closest('[data-quiz]');if(q){openQuiz(+q.dataset.quiz);return}const c=e.target.closest('[data-qcheck]');if(c){checkQuiz(+c.dataset.qcheck);return}if(e.target.id==='prebuild')rebuildPlan()});
 document.addEventListener('click',async e=>{
   if(e.target.id==='cpy'){try{await navigator.clipboard.writeText(S.res.cv);$('#cst').textContent='Көшірілді'}catch(_){$('#cst').textContent='Мәтінді белгілеп, қолмен көшір'}}
   if(e.target.id==='dl'){$('#cst').textContent=await dlFile('rezyume.txt',S.res.cv)}
 });
 $('#istart').onclick=istart;$('#send').onclick=isend;$('#ifin').onclick=ifin;
 $('#ans').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!$('#send').disabled)isend()});
-$('#jfind').onclick=jfind;['jcity','jnoexp'].forEach(id=>$('#'+id).addEventListener('change',()=>S.jobs&&renderJobs()));
+$('#jfind').onclick=jfind;$('#jcheck').onclick=jcheck;
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-addp]');if(a){addToPlan(+a.dataset.addp);return}
+  if(e.target.closest('#jcover')){jcover();return}
+  if(e.target.closest('#clcopy')){try{await navigator.clipboard.writeText(S.jc.letter);$('#clst').textContent='Көшірілді'}catch(_){$('#clst').textContent='Мәтінді белгілеп, қолмен көшір'}return}
+  if(e.target.closest('#cldl')){$('#clst').textContent=await dlFile('ilespe-hat.txt',S.jc.letter)}});['jcity','jnoexp'].forEach(id=>$('#'+id).addEventListener('change',()=>S.jobs&&renderJobs()));
 
 load();setMode(S.mode);render();route();
 (async()=>{
   if(location.protocol==='file:'){aiNote('AI тек сайт сілтемесі арқылы ашқанда жұмыс істейді');return}
   const [c,dl,dc]=await Promise.all(['sample','downloads','dictation'].map(n=>claudeCap(n,4000)));
-  if(c){CL=c;mode='claude';aiNote('AI: Claude')}else aiNote('AI: Google Gemini');
+  if(c){CL=c;mode='claude';aiNote('AI: Claude')}else aiNote('AI: Groq / Gemini');
   CDL=dl;setupMic(dc||webDictation());
 })();
 }

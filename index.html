@@ -176,14 +176,6 @@ h2.tq{text-align:center;font-size:clamp(22px,3vw,28px);margin:0 0 22px;text-wrap
 .flow>i{align-self:center;font-style:normal;color:var(--ac);font-weight:800;font-size:20px}
 @media(max-width:860px){.flow{flex-direction:column}.flow>i{transform:rotate(90deg);align-self:center}}
 ul.feat{margin:0;padding-left:20px}ul.feat li{margin:8px 0}
-.jhead{display:flex;gap:14px;align-items:center}.jic{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
-.jcard{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
-.jtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.jtop .ring{width:120px;height:120px}.jtop .ring b{font-size:34px}
-@media(max-width:600px){.jtop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
-ul.tips{margin:14px 0 0;padding-left:20px}ul.tips li{margin:6px 0}
-.clbox{margin-top:18px;background:var(--pn);border-radius:18px;padding:16px}.clbox select{width:auto;background:var(--card)}
-.addp{min-height:34px;padding:0;justify-content:flex-start;font-size:14px}
-.toolbar h2{font-size:19px}#jst:empty,#jcst:empty{display:none}
 footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
 @media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:4px}.num{width:36px;height:36px;font-size:15px;border-radius:11px}.sk{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}.msg{max-width:90%}nav a span{display:none}nav a[aria-current] span{display:inline}.band{padding-bottom:96px}.hero p{font-size:16px}}
@@ -319,18 +311,10 @@ footer{color:var(--mut);font-size:13px;padding:8px 0 32px;text-align:center}
 
 <section id="v-jobs" class="view hidden">
   <div class="card">
-    <div class="jhead"><div class="jic"><svg class="i"><use href="#i-search"/></svg></div><div><h2 style="margin:0">Вакансияға сай келемін бе?</h2><p class="hint" style="margin:2px 0 0">hh.kz не enbek.kz-тен вакансия мәтінін көшіріп қой — AI резюмеңмен салыстырады.</p></div></div>
-    <textarea id="jvac" style="min-height:120px;margin-top:14px" placeholder="Вакансия мәтіні: талаптар, міндеттер…" aria-label="Вакансия мәтіні"></textarea>
-    <div class="row"><button class="go" id="jcheck"><svg class="i"><use href="#i-spark"/></svg>Сәйкестікті тексеру</button></div>
-    <div class="status" id="jcst"></div>
-    <div id="jres"></div>
-  </div>
-  <div class="card" style="margin-top:18px">
     <div class="toolbar">
-      <h2 style="margin:0;flex:1 1 200px">Саған сай лауазымдар</h2>
       <select id="jcity" aria-label="Қала"><option value="40">Бүкіл Қазақстан</option><option value="160">Алматы</option><option value="159">Астана</option></select>
       <label class="check"><input type="checkbox" id="jnoexp" checked>Тәжірибесіз</label>
-      <button id="jfind" aria-label="Жаңарту"><svg class="i"><use href="#i-search"/></svg>Жаңарту</button>
+      <button class="go" id="jfind"><svg class="i"><use href="#i-search"/></svg>Вакансия табу</button>
     </div>
     <div class="status" id="jst"></div>
   </div>
@@ -593,82 +577,20 @@ async function ifin(){
 
 /* ---------- jobs ---------- */
 function jobLinks(q){const e=encodeURIComponent(q),a=$('#jcity').value,ne=$('#jnoexp').checked,city=a==='160'?'Almaty':a==='159'?'Astana':'Kazakhstan';
-  return{hh:`https://hh.kz/search/vacancy?text=${e}&area=${a}${ne?'&experience=noExperience':''}`,li:`https://www.linkedin.com/jobs/search/?keywords=${e}&location=${encodeURIComponent(city)}${ne?'&f_E=1%2C2':''}`,en:'https://www.enbek.kz'}}
-function renderJobs(){
-  if(!S.jobs||!S.jobs.length){$('#jlist').innerHTML=`<div class="card empty" style="grid-column:1/-1"><h2>Ұсыныстар әзірге жоқ</h2><p class="sub">Алдымен мамандық тестін тапсыр немесе резюмені талда — сонда лауазымдар осында өздігінен шығады.</p><div class="row" style="justify-content:center"><a class="btn go" href="#test">Тест тапсыру</a><a class="btn" href="#cv">Резюме талдау</a></div></div>`;return}
-  $('#jlist').innerHTML=S.jobs.map((j,n)=>{const l=jobLinks(j.q),sk=j.skills||[];return `<div class="job">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">${j.fit?`<span class="p">${j.fit}% сәйкес</span>`:'<span></span>'}</div>
-    <h3 style="margin:0;font-size:18px">${esc(short(j.kk||j.q))}</h3>
-    ${j.about?`<div style="font-size:14px">${esc(j.about)}</div>`:''}
-    ${j.why?`<div class="hint" style="margin:0">${esc(j.why)}</div>`:''}
-    ${sk.length?`<div>${sk.map(s=>`<span class="chip ${s.has?'have':'miss'}">${s.has?'✓ ':''}${esc(s.name)}</span>`).join('')}</div>`:''}
-    ${sk.some(s=>!s.has)&&S.res?`<button class="ghost addp" data-addp="${n}">+ Жетіспейтін дағдыларды жоспарға қосу</button>`:''}
-    <div class="row"><a class="btn go" href="${esc(l.hh)}" target="_blank" rel="noopener">hh.kz</a><a class="btn" href="${esc(l.li)}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${esc(l.en)}" target="_blank" rel="noopener">Enbek.kz</a></div></div>`}).join('')}
-function baseJobs(){
-  if(T.res&&T.res.careers&&T.res.careers.length)return T.res.careers.map(c=>({q:hhq(c.role),kk:c.role,why:c.why,fit:c.fit,skills:(c.skills||[]).map(s=>({name:s,has:false}))}));
-  const r=(S.res&&S.res.role)||role();if(!r)return [];
-  return [{q:hhq(r),kk:r,why:'Таңдаған мамандығың',fit:S.res?S.res.match:0},{q:hhq(r)+' стажер',kk:short(r)+' — стажировка',why:'Тәжірибе жинауға'}];
-}
+  return{hh:`https://hh.kz/search/vacancy?text=${e}&area=${a}${ne?'&experience=noExperience':''}`,li:`https://www.linkedin.com/jobs/search/?keywords=${e}&location=${encodeURIComponent(city)}${ne?'&f_E=1%2C2':''}`}}
+function renderJobs(){$('#jlist').innerHTML=(S.jobs||[]).map(j=>{const l=jobLinks(j.q);return `<div class="job">${j.fit?`<span class="p">${j.fit}% сәйкес</span>`:''}<h3 style="margin:0;font-size:18px">${esc(short(j.kk||j.q))}</h3>${j.why?`<div class="hint" style="margin:0">${esc(j.why)}</div>`:''}<div class="row"><a class="btn go" href="${esc(l.hh)}" target="_blank" rel="noopener">hh.kz</a><a class="btn" href="${esc(l.li)}" target="_blank" rel="noopener">LinkedIn</a></div></div>`}).join('')}
 async function jfind(){
-  const r=(S.res&&S.res.role)||role();
-  if(!S.res){S.jobs=baseJobs();renderJobs();$('#jst').textContent=S.jobs.length?(T.res?'Тест нәтижесі бойынша. Дәлірек ұсыныс үшін резюмені талда.':'Дәлірек ұсыныс үшін резюмені талда.'):'';return}
-  const b=$('#jfind');b.disabled=true;$('#jst').innerHTML='<span class="spin sm"></span>AI саған сай лауазымдарды таңдап жатыр…';
-  try{const o=await askJSON(`Сен Қазақстан еңбек нарығын білетін карьера кеңесшісісің. Мақсатты лауазым: ${r}. Студенттің дағдылары (бар/қажет, 0-100): ${S.res.skills.map(s=>s.name+' '+s.have+'/'+s.need).join(', ')}.${T.res?' Тест бойынша типі: '+T.res.top.map(k=>RT[k]).join(', ')+'.':''}
-Студент ҚАЗІР өтініш бере алатын 5 лауазым ұсын: мақсаттысы, жақындары және стажировка. Іздеу сөзін hh.kz-тегідей орысша не ағылшынша жаз.
-Әр лауазымға 3-4 негізгі дағды жаз және студентте бар-жоғын белгіле (have > 50 болса — бар).
-ТЕК қазақша, ТЕК JSON: {"roles":[{"q":"іздеу сөзі","kk":"қазақша атауы","about":"бұл маман не істейді (1 сөйлем)","why":"неге сай (қысқа)","fit":0-100,"skills":[{"name":"дағды","has":true}]}]}`,'quick');
-    const L=(Array.isArray(o.roles)?o.roles:[]).slice(0,6).map(x=>({q:String(x.q||'').slice(0,80),kk:String(x.kk||''),about:String(x.about||''),why:String(x.why||''),fit:clamp(x.fit),skills:(Array.isArray(x.skills)?x.skills:[]).slice(0,5).map(s=>({name:String((s&&s.name)||s||''),has:!!(s&&s.has)})).filter(s=>s.name)})).filter(x=>x.q);
-    S.jobs=L.length?L:baseJobs();S.jobsFor=r;$('#jst').textContent=''}
-  catch(e){S.jobs=baseJobs();$('#jst').textContent=errMsg(e)}
+  const r=(S.res&&S.res.role)||role();if(!r){$('#jst').textContent='Алдымен мамандықты таңда.';return}
+  const base=[{q:hhq(r),kk:r,why:'Таңдаған мамандығың',fit:S.res?S.res.match:0},{q:hhq(r)+' стажер',kk:short(r)+' — стажировка',why:'Тәжірибе жинауға'}];
+  if(!S.res){S.jobs=base;renderJobs();$('#jst').textContent='Дәлірек ұсыныс үшін алдымен талдау жаса.';return}
+  const b=$('#jfind');b.disabled=true;$('#jst').textContent='AI таңдап жатыр…';
+  try{const o=await askJSON(`Сен Қазақстан еңбек нарығын білетін карьера кеңесшісісің. Мақсатты лауазым: ${r}. Дағдылар (бар/қажет): ${S.res.skills.map(s=>s.name+' '+s.have+'/'+s.need).join(', ')}.
+Студент ҚАЗІР өтініш бере алатын 5 лауазым: мақсаттысы, жақындары және стажировка. Іздеу сөзін hh.kz-тегідей орысша немесе ағылшынша жаз.
+ТЕК JSON: {"roles":[{"q":"іздеу сөзі","kk":"қазақша атауы","why":"неге сай (қысқа)","fit":0-100}]}`,'quick');
+    const L=(Array.isArray(o.roles)?o.roles:[]).slice(0,6).map(x=>({q:String(x.q||'').slice(0,80),kk:String(x.kk||''),why:String(x.why||''),fit:clamp(x.fit)})).filter(x=>x.q);
+    S.jobs=L.length?L:base;$('#jst').textContent=''}
+  catch(e){S.jobs=base;$('#jst').textContent=errMsg(e)}
   renderJobs();b.disabled=false
-}
-function addToPlan(n){
-  const j=S.jobs[n];if(!j||!S.res)return;const miss=(j.skills||[]).filter(s=>!s.has).map(s=>s.name);if(!miss.length)return;
-  const have=new Set(S.res.plan.map(p=>p.topic));const add=miss.filter(m=>!have.has(m)).map(m=>({week:'Қосымша',topic:m,goal:`«${m}» бойынша негізгі білім мен шағын практикалық жұмыс`,tasks:[`«${m}» бойынша тегін курс не бейне сабақ тауып, оқу`,`«${m}» бойынша шағын тапсырма орындау`],resource:'Coursera, Stepik не YouTube'}));
-  if(add.length){const at=Math.max(0,S.res.plan.length-1);S.res.plan.splice(at,0,...add);save();renderPlan()}
-  const btn=document.querySelector(`[data-addp="${n}"]`);if(btn){btn.textContent=add.length?`✓ ${add.length} дағды жоспарға қосылды`:'✓ Бұл дағдылар жоспарда бар';btn.disabled=true}
-}
-function studentText(){const t=S.mode==='form'?formText():$('#cvtext').value.trim();let s=t.length>20?'Резюме:\n"""'+t.slice(0,6000)+'"""':'';
-  if(S.res)s+=`\nAI талдауы: мақсатты лауазым ${S.res.role}; дағдылар (бар/қажет): ${S.res.skills.map(x=>x.name+' '+x.have+'/'+x.need).join(', ')}; күшті жақтары: ${S.res.strengths.join('; ')}.`;return s.trim()}
-async function jcheck(){
-  const vac=$('#jvac').value.trim(),me=studentText(),st2=$('#jcst');
-  if(vac.length<40){st2.textContent='Вакансия мәтінін толығырақ қой (талаптарымен бірге).';return}
-  if(!me){st2.innerHTML='Алдымен <a href="#cv" style="color:var(--ac)">Резюме</a> бетінде резюмеңді енгіз немесе талда.';return}
-  const b=$('#jcheck');b.disabled=true;b.innerHTML='<span class="spin sm" style="border-color:#ffffff55;border-top-color:#fff"></span>AI салыстырып жатыр…';st2.textContent='';
-  try{const r=await askJSON(`Сен тәжірибелі HR-маман әрі карьера кеңесшісісің. Студентті нақты вакансиямен салыстыр. Деректерді ойдан шығарма.
-${me}
-Вакансия мәтіні:\n"""${vac.slice(0,6000)}"""
-ТЕК қазақша, ТЕК JSON: {"title":"вакансия атауы","company":"компания (болса, әйтпесе бос)","fit":0-100,"verdict":"1-2 сөйлем қорытынды","have":["студентте бар талаптар (3-5)"],"missing":["жетіспейтін талаптар (3-5)"],"keywords":["резюмеге қосу керек сөздер (3-6)"],"tips":["өтініш беру бойынша 2 қысқа кеңес"]}`,'default');
-    const A=x=>(Array.isArray(x)?x:[]).map(String).filter(Boolean);
-    S.jc={title:String(r.title||'Вакансия'),company:String(r.company||''),fit:clamp(r.fit),verdict:String(r.verdict||''),have:A(r.have),missing:A(r.missing),keywords:A(r.keywords),tips:A(r.tips)};
-    renderCheck()}
-  catch(e){st2.textContent=errMsg(e)}
-  finally{b.disabled=false;b.innerHTML='<svg class="i"><use href="#i-spark"/></svg>Сәйкестікті тексеру'}
-}
-function renderCheck(){const c=S.jc;if(!c){$('#jres').innerHTML='';return}
-  $('#jres').innerHTML=`<div class="jcard">
-   <div class="jtop">${ring(c.fit,'сәйкестік',true)}<div><h3 style="font-size:20px;margin:0">${esc(c.title)}</h3>${c.company?`<div class="hint" style="margin:2px 0 0">${esc(c.company)}</div>`:''}<p style="margin:10px 0 0">${esc(c.verdict)}</p></div></div>
-   <div class="grid" style="margin-top:14px">
-    <div><h3>Сенде бар</h3><div>${c.have.map(x=>`<span class="chip have">✓ ${esc(x)}</span>`).join('')||'<span class="hint">—</span>'}</div></div>
-    <div><h3>Жетіспейді</h3><div>${c.missing.map(x=>`<span class="chip miss">${esc(x)}</span>`).join('')||'<span class="hint">—</span>'}</div></div>
-   </div>
-   ${c.keywords.length?`<h3 style="margin-top:14px">Резюмеге қос</h3><div>${c.keywords.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
-   ${c.tips.length?`<ul class="tips">${c.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-   <div class="clbox">
-    <div class="toolbar"><h3 style="margin:0;flex:1 1 180px">Ілеспе хат</h3><select id="cllang" aria-label="Хат тілі"><option>Орысша</option><option>Қазақша</option><option>English</option></select><button class="go" id="jcover">Хат жазу</button></div>
-    <div id="clout"></div>
-   </div></div>`}
-async function jcover(){
-  const c=S.jc,vac=$('#jvac').value.trim();if(!c)return;const lang=$('#cllang').value,b=$('#jcover'),out=$('#clout');
-  b.disabled=true;b.innerHTML='<span class="spin sm" style="border-color:#ffffff55;border-top-color:#fff"></span>Жазып жатыр…';
-  const nm=(S.res&&S.res.name)||$('#f-name').value.trim();
-  try{const r=await askJSON(`Сен кәсіби ілеспе хат жазатын маман. Студенттің атынан «${c.title}» вакансиясына қысқа (120-170 сөз), шынайы әрі нақты ілеспе хат жаз. Тілі: ${lang}. Студенттің нақты дағдылары мен тәжірибесін қолдан, ойдан шығарма. Жетіспейтін дағдыларды үйреніп жатқанын айт. Соңында${nm?' «'+nm+'» деп қол қой':' аты-жөніне орын қалдыр'}.
-${studentText()}
-Вакансия:\n"""${vac.slice(0,4000)}"""
-ТЕК JSON: {"letter":"хат мәтіні"}`,'default');
-    S.jc.letter=String(r.letter||'');out.innerHTML=`<pre class="cv" style="margin-top:12px">${esc(S.jc.letter)}</pre><div class="row"><button id="clcopy">Көшіру</button><button id="cldl">Жүктеу (.txt)</button><span class="status" id="clst" style="margin:0"></span></div>`}
-  catch(e){out.innerHTML=`<div class="status">${esc(errMsg(e))}</div>`}
-  finally{b.disabled=false;b.textContent='Хат жазу'}
 }
 
 /* ---------- download / dictation ---------- */
@@ -781,8 +703,8 @@ tDraw();
 
 /* ---------- routing & events ---------- */
 const VIEWS=['test','cv','analysis','plan','interview','jobs'];
-const HERO={test:['Мамандық тесті','300 сұрақтың ішінен 10-ы — әр жолы басқа сұрақтар. AI саған сай 3 мамандықты ұсынады.'],cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Вакансиялар','Вакансияны тексер, хат жаз, саған сай лауазымдарды көр.']};
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#hero-t').textContent=HERO[v][0];$('#hero-p').textContent=HERO[v][1];$('#hero-f').classList.toggle('hidden',v!=='cv');if(v==='jobs'){const r=(S.res&&S.res.role)||'';if(!S.jobs||(S.res&&S.jobsFor!==r))jfind();else renderJobs()}window.scrollTo(0,0)}
+const HERO={test:['Мамандық тесті','300 сұрақтың ішінен 10-ы — әр жолы басқа сұрақтар. AI саған сай 3 мамандықты ұсынады.'],cv:['Резюмеңді AI тексерсін','Мамандықты таңда, резюмені жүкте — жетіспейтін дағдылар мен жоспарды аласың.'],analysis:['Талдау нәтижесі','CV балы, дағдылар және түзетулер.'],plan:['Жеке оқу жоспары','Жетіспейтін дағдыларды апта бойынша дамыт.'],interview:['Жаттығу сұхбаты','AI жұмыс беруші сұрақ қояды, сен жауап бересің.'],jobs:['Саған сай вакансиялар','AI лауазым таңдайды, сілтеме hh.kz-ті ашады.']};
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cv';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#hero-t').textContent=HERO[v][0];$('#hero-p').textContent=HERO[v][1];$('#hero-f').classList.toggle('hidden',v!=='cv');window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#m-file').onclick=()=>{setMode('file');save()};$('#m-form').onclick=()=>{setMode('form');save()};
 FIELDS.forEach(id=>$('#'+id).addEventListener('input',save));
@@ -798,11 +720,7 @@ document.addEventListener('click',async e=>{
 });
 $('#istart').onclick=istart;$('#send').onclick=isend;$('#ifin').onclick=ifin;
 $('#ans').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!$('#send').disabled)isend()});
-$('#jfind').onclick=jfind;$('#jcheck').onclick=jcheck;
-document.addEventListener('click',async e=>{const a=e.target.closest('[data-addp]');if(a){addToPlan(+a.dataset.addp);return}
-  if(e.target.closest('#jcover')){jcover();return}
-  if(e.target.closest('#clcopy')){try{await navigator.clipboard.writeText(S.jc.letter);$('#clst').textContent='Көшірілді'}catch(_){$('#clst').textContent='Мәтінді белгілеп, қолмен көшір'}return}
-  if(e.target.closest('#cldl')){$('#clst').textContent=await dlFile('ilespe-hat.txt',S.jc.letter)}});['jcity','jnoexp'].forEach(id=>$('#'+id).addEventListener('change',()=>S.jobs&&renderJobs()));
+$('#jfind').onclick=jfind;['jcity','jnoexp'].forEach(id=>$('#'+id).addEventListener('change',()=>S.jobs&&renderJobs()));
 
 load();setMode(S.mode);render();route();
 (async()=>{
